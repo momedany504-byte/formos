@@ -1,14 +1,18 @@
 // Today Dashboard — readiness gate (0.8/1.0/1.2), today's session card, weekly volume
 // gauges, recovery heatmap entry, adaptive TDEE status chip (§9.2).
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Play, Activity, Zap, Flame, Heart } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
 import { useSettings } from '../state/settingsStore';
 import { useNutrition } from '../state/nutritionStore';
 import { readinessMultiplier, deloadTriggered, volumeLandmarks } from '../engines/fatigueEngine';
 import { adaptiveTdee } from '../engines/nutritionEngine';
-import { VolumeGauge } from '../components/VolumeGauge';
+import { VolumeBar } from '../components/VolumeBar';
+import { ReadinessRing } from '../components/ReadinessRing';
+import { KpiCard } from '../components/KpiCard';
+import { glow } from '../components/glow';
 import musclesJson from '../data/muscles.json';
 import programsJson from '../data/programs.json';
 import exercisesJson from '../data/exercises.json';
@@ -18,21 +22,16 @@ const muscles = musclesJson as Muscle[];
 const exercises = exercisesJson as Exercise[];
 
 export function Dashboard() {
-  const { t, bi, fmt } = useLang();
+  const { t, bi, fmt, lang } = useLang();
   const nav = useNavigate();
   const settings = useSettings();
   const nutrition = useNutrition();
-  const [q1, setQ1] = useState<1 | 2 | 3 | null>(null);
-  const [q2, setQ2] = useState<1 | 2 | 3 | null>(null);
-
   useEffect(() => {
     if (!settings.onboarded) nav('/onboarding');
   }, [settings.onboarded, nav]);
 
-  const readiness = useMemo(
-    () => readinessMultiplier({ sleepQuality: q1 ?? 2, nutritionAdherence: q2 ?? 2 }),
-    [q1, q2],
-  );
+  const readiness = useMemo(() => readinessMultiplier({ sleepQuality: 2, nutritionAdherence: 2 }), []);
+  const readinessScore = Math.round(((readiness.multiplier - 0.8) / 0.4) * 100);
 
   const adaptive = useMemo(
     () => adaptiveTdee(nutrition.weightLog, nutrition.tdeeEstimate),
@@ -40,8 +39,8 @@ export function Dashboard() {
   );
 
   // Weekly sets per muscle from the active program (or first ready split as preview).
-  const program = (programsJson as Record<string, { days: { exercises: string[] }[] }>)[
-    settings.experience === 'beginner' ? 'fullBodyBeginner' : 'ppl'
+  const program = (programsJson as Record<string, { id: string; name: { ar: string; en: string }; days: { exercises: string[] }[] }>)[
+    settings.experience === 'beginner' ? 'full_body_beginner' : 'ppl'
   ];
   const DEFAULT_SETS = 3;
   const weekly: Record<string, number> = {};
@@ -52,7 +51,8 @@ export function Dashboard() {
     }
   }
   const lm = volumeLandmarks(settings.experience);
-  const topMuscles = muscles.slice(0, 8);
+  const totalSets = Object.values(weekly).reduce((a, b) => a + b, 0);
+  const topMuscles = muscles.slice(0, 6);
 
   // Deload alert: elevated systemic markers (poor sleep logging pattern) — engine-driven.
   const deload = deloadTriggered({
@@ -61,87 +61,77 @@ export function Dashboard() {
   });
 
   return (
-    <div className="stack">
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <h1 style={{ fontSize: '1.2rem', fontWeight: 800 }}>{t('dashboard.title')}</h1>
-        {adaptive.state === 'ready' ? (
-          <span className="chip chip-data num">
-            {t('dashboard.tdee')}: {fmt(adaptive.tdeeEstimate ?? 0)} kcal
-          </span>
-        ) : (
-          <span className="chip chip-warn">{t('dashboard.tdee.collecting')}</span>
-        )}
-      </div>
-
-      {deload && (
-        <div className="card" style={{ borderColor: 'var(--accent-warn)' }}>
-          <strong style={{ color: 'var(--accent-warn)' }}>{t('dashboard.deloadAlert')}</strong>
+    <div className="bento">
+      {/* Hero strip */}
+      <div className="hero card-glow stack" style={{ ...glow('var(--accent-data)'), gap: '0.75rem' }}>
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div className="stack" style={{ gap: 2 }}>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>{t('dashboard.title')}</span>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.02em' }}>{new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</h1>
+          </div>
+          <ReadinessRing multiplier={readiness.multiplier} size={92} />
         </div>
-      )}
-
-      {/* Readiness gate */}
-      <div className="card stack">
-        <h2 style={{ fontSize: '0.95rem', fontWeight: 700 }}>{t('dashboard.readiness')}</h2>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('dashboard.readiness.q1')}</p>
-        <div className="row">
-          {([1, 2, 3] as const).map((v) => (
-            <button key={v} className={`chip ${q1 === v ? 'chip-data' : ''}`} onClick={() => setQ1(v)}>
-              {v === 1 ? t('dashboard.readiness.low') : v === 2 ? t('dashboard.readiness.mid') : t('dashboard.readiness.high')}
-            </button>
-          ))}
-        </div>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('dashboard.readiness.q2')}</p>
-        <div className="row">
-          {([1, 2, 3] as const).map((v) => (
-            <button key={v} className={`chip ${q2 === v ? 'chip-data' : ''}`} onClick={() => setQ2(v)}>
-              {v === 1 ? t('dashboard.readiness.low') : v === 2 ? t('dashboard.readiness.mid') : t('dashboard.readiness.high')}
-            </button>
-          ))}
-        </div>
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '0.8rem' }}>{t('dashboard.multiplier')}</span>
-          <span className="chip num" style={{ color: readiness.multiplier === 1.2 ? 'var(--accent-ok)' : readiness.multiplier === 0.8 ? 'var(--accent-error)' : 'var(--accent-data)' }}>
-            ×{fmt(readiness.multiplier, { maximumFractionDigits: 1 })}
-          </span>
-        </div>
-      </div>
-
-      {/* Today's session */}
-      <div className="card stack">
-        <h2 style={{ fontSize: '0.95rem', fontWeight: 700 }}>{t('dashboard.todaySession')}</h2>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('dashboard.noSession')}</p>
-        <div className="row">
-          <button className="btn-primary" onClick={() => nav('/program')}>
-            {t('program.title')}
-          </button>
-          <button onClick={() => nav('/gym')}>{t('dashboard.startSession')}</button>
-        </div>
-      </div>
-
-      {/* Weekly volume gauges */}
-      <div className="card stack">
-        <h2 style={{ fontSize: '0.95rem', fontWeight: 700 }}>{t('dashboard.weeklyVolume')}</h2>
-        {topMuscles.map((m) => (
-          <VolumeGauge key={m.id} muscleName={bi(m.name)} sets={weekly[m.id] ?? 0} level={settings.experience} />
-        ))}
-        <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-          {t('dashboard.mev')} {fmt(lm.mev)} · {t('dashboard.mav')} {fmt(lm.mav)} · {t('dashboard.mrv')} {fmt(lm.mrv)}
+        <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
+          {readiness.multiplier === 1.2 ? t('dashboard.readiness.high') : readiness.multiplier === 0.8 ? t('dashboard.readiness.low') : t('dashboard.readiness.mid')} · {t('dashboard.multiplier')} ×{fmt(readiness.multiplier, { maximumFractionDigits: 1 })}
         </p>
       </div>
 
-      {/* Recovery entry */}
-      <div className="card row" style={{ justifyContent: 'space-between' }}>
-        <div className="stack" style={{ gap: 2 }}>
-          <strong style={{ fontSize: '0.9rem' }}>{t('dashboard.recovery')}</strong>
-          <div className="row" style={{ fontSize: '0.75rem' }}>
-            <span className="chip chip-ok">● {t('dashboard.recovery.ready')}</span>
-            <span className="chip chip-error">● {t('dashboard.recovery.fatigued')}</span>
-            <span className="chip chip-warn">● {t('dashboard.recovery.neglected')}</span>
+      {deload && (
+        <div className="card-glow stack" style={{ gridColumn: '1 / -1', ...glow('var(--accent-warn)') }}>
+          <div className="row" style={{ alignItems: 'center', gap: 8 }}>
+            <Flame size={16} style={{ color: 'var(--accent-warn)' }} />
+            <strong style={{ color: 'var(--accent-warn)' }}>{t('dashboard.deloadAlert')}</strong>
           </div>
         </div>
-        <Link to="/heatmap" className="btn">
-          {t('heatmap.title')}
-        </Link>
+      )}
+
+      {/* KPI row: Weekly Sets · Recovery Ready % · Adaptive TDEE */}
+      <KpiCard icon={Activity} label={t('dashboard.weeklyVolume')} value={totalSets} sub={t('common.week')} accent="var(--accent-ok)" />
+      <KpiCard icon={Heart} label="Recovery Ready" value={`${readinessScore}%`} sub={t('dashboard.recovery')} accent="var(--accent-data)" />
+      <KpiCard icon={Zap} label={t('dashboard.tdee')} value={adaptive.state === 'ready' ? fmt(adaptive.tdeeEstimate ?? 0) : '—'} sub="kcal" accent="var(--accent-data)" />
+
+      {/* Today's session CTA card */}
+      <div className="card-glow stack" style={{ gridColumn: '1 / -1', ...glow('var(--accent-ok)') }}>
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div className="stack" style={{ gap: 2 }}>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>{t('dashboard.todaySession')}</span>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>{program ? bi(program.name) : t('program.title')}</h2>
+          </div>
+          <button className="btn-primary" onClick={() => nav('/program')} style={{ height: 40 }}>
+            <Play size={16} style={{ marginInlineEnd: 6 }} /> {t('dashboard.startSession')}
+          </button>
+        </div>
+        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>{t('dashboard.noSession')}</p>
+      </div>
+
+      {/* Weekly volume — segmented bands, fixed RTL counter */}
+      <div className="card-glow stack" style={{ gridColumn: '1 / -1', ...glow('var(--accent-data)'), gap: '0.75rem' }}>
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>{t('dashboard.weeklyVolume')}</span>
+          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('dashboard.mev')} {fmt(lm.mev)} · {t('dashboard.mav')} {fmt(lm.mav)} · {t('dashboard.mrv')} {fmt(lm.mrv)}</span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+          {topMuscles.map((m) => (
+            <VolumeBar key={m.id} muscleName={bi(m.name)} sets={weekly[m.id] ?? 0} level={settings.experience} />
+          ))}
+        </div>
+      </div>
+
+      {/* Recovery entry */}
+      <div className="card-glow stack" style={{ gridColumn: '1 / -1', ...glow('var(--accent-ok)') }}>
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div className="stack" style={{ gap: 2 }}>
+            <strong style={{ fontSize: '0.85rem' }}>{t('dashboard.recovery')}</strong>
+            <div className="row" style={{ fontSize: '0.7rem' }}>
+              <span className="chip chip-ok">● {t('dashboard.recovery.ready')}</span>
+              <span className="chip chip-error">● {t('dashboard.recovery.fatigued')}</span>
+              <span className="chip chip-warn">● {t('dashboard.recovery.neglected')}</span>
+            </div>
+          </div>
+          <Link to="/heatmap" className="btn" style={{ height: 36, fontSize: '0.8rem' }}>
+            <Heart size={14} style={{ marginInlineEnd: 6 }} /> {t('heatmap.title')}
+          </Link>
+        </div>
       </div>
     </div>
   );

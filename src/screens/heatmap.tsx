@@ -7,6 +7,7 @@ import { computeRecoveryState, recoveryColor, useHeatmapColorModes, type Heatmap
 import { recoveryHoursFor } from '../engines/fatigueEngine';
 import { useSettings } from '../state/settingsStore';
 import { useSession } from '../state/sessionStore';
+import { glow } from '../components/glow';
 import musclesJson from '../data/muscles.json';
 import exercisesJson from '../data/exercises.json';
 import type { Exercise, Muscle } from '../types';
@@ -90,7 +91,7 @@ export function Heatmap() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '0.75rem' }} className="lab-grid">
-        <div className="card" style={{ padding: 0, overflow: 'hidden', minHeight: 420 }}>
+        <div className="card-glow" style={{ padding: 0, overflow: 'hidden', minHeight: 420, ...glow('var(--accent-data)') }}>
           <Suspense fallback={<div className="row" style={{ height: 420, justifyContent: 'center' }}>{t('common.loading')}</div>}>
             <AnatomyScene
               selectedMeshId={selected?.meshId ?? null}
@@ -104,7 +105,7 @@ export function Heatmap() {
           </Suspense>
         </div>
 
-        <div className="card stack">
+        <div className="card-glow stack" style={{ ...glow('var(--accent-data)') }}>
           <h2 style={{ fontSize: '0.95rem', fontWeight: 700 }}>
             {selected ? bi(selected.name) : t('anatomy.selectMuscle')}
           </h2>

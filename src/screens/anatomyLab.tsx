@@ -1,9 +1,11 @@
 // 3D Anatomy Lab (§9.3) — lazy-loaded canvas, layer toggle, muscle side panel with
 // Target/Synergist/Stabilizer classification, diagnostic trees with animated 3D arrows,
-// Pain Shield overlay.
+// Pain Shield overlay. Precision Lab: studio-framed viewport + interactive drawer.
 
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { Shield, Layers, Stethoscope, Target, AlertTriangle } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
+import { glow } from '../components/glow';
 import { applyPainShield } from '../engines/fatigueEngine';
 import { classifyExercises, getSubdivisions } from '../engines/biomechEngine';
 import { useSettings } from '../state/settingsStore';
@@ -50,7 +52,6 @@ export function AnatomyLab() {
     return ids;
   }, [painResult]);
 
-  // Pain Shield overlay: flagged muscles glow amber (#F59E0B) on the 3D model.
   const colorForMesh = useMemo(() => {
     if (!painShield || painMuscleIds.size === 0) return undefined;
     return (meshId: string) => {
@@ -90,37 +91,180 @@ export function AnatomyLab() {
   );
 
   return (
-    <div className="stack">
-      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: '1.15rem', fontWeight: 800 }}>{t('anatomy.title')}</h1>
-        <div className="row">
-          <button className={`chip ${layer === 'superficial' ? 'chip-data' : ''}`} onClick={() => setLayer('superficial')}>
-            {t('anatomy.layer.superficial')}
-          </button>
-          <button className={`chip ${layer === 'deep' ? 'chip-data' : ''}`} onClick={() => setLayer('deep')}>
-            {t('anatomy.layer.deep')}
-          </button>
-          <button
-            className={`chip ${painShield ? 'chip-warn' : ''}`}
-            onClick={() => setPainShield((v) => !v)}
-            title={t('anatomy.painShield')}
-          >
-            🛡 {t('anatomy.painShield')}
-          </button>
+    <div className="stack" style={{ gap: '0.75rem', overflow: 'hidden' }}>
+      <div className="hero card-glow stack" style={{ ...glow('var(--accent-data)'), gap: '0.75rem' }}>
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div className="stack" style={{ gap: 2 }}>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>{t('anatomy.title')}</span>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, margin: 0 }}>{t('anatomy.title')}</h1>
+          </div>
+          <div className="hud-toolbar">
+            <button
+              className={`chip ${layer === 'superficial' ? 'chip-data' : ''}`}
+              onClick={() => setLayer('superficial')}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+            >
+              <Layers size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.layer.superficial')}
+            </button>
+            <button
+              className={`chip ${layer === 'deep' ? 'chip-data' : ''}`}
+              onClick={() => setLayer('deep')}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+            >
+              <Stethoscope size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.layer.deep')}
+            </button>
+            <button
+              className={`chip ${painShield ? 'chip-warn' : ''}`}
+              onClick={() => setPainShield((v) => !v)}
+              title={t('anatomy.painShield')}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+            >
+              <Shield size={14} style={{ marginInlineEnd: 4 }} /> 🛡 {t('anatomy.painShield')}
+            </button>
+          </div>
         </div>
+        {painShield && settings.injuries.length > 0 && (
+          <p style={{ fontSize: '0.75rem', color: 'var(--accent-warn)', margin: 0 }}>{t('anatomy.painShield.on')}</p>
+        )}
       </div>
 
-      {painShield && settings.injuries.length > 0 && (
-        <p style={{ fontSize: '0.75rem', color: 'var(--accent-warn)' }}>{t('anatomy.painShield.on')}</p>
-      )}
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: '0.75rem', alignItems: 'start' }} className="lab-grid">
+        {/* Left: interactive diagnostic drawer + muscle panel */}
+        <div className="stack" style={{ gap: '0.75rem' }}>
+          {/* Diagnostic tree launcher — interactive drawer */}
+          <div className="diagnostic-drawer stack" style={{ gap: 0, minHeight: 300 }}>
+            <div className="drawer-header row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 800 }}>{t('anatomy.whyNotWorking')}</span>
+              <AlertTriangle size={14} style={{ color: 'var(--accent-warn)' }} />
+            </div>
+            <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
+                {treeExercises.map((ex) => (
+                  <button
+                    key={ex.id}
+                    className={`chip ${activeTree?.exerciseId === ex.id ? 'chip-data' : ''}`}
+                    style={{ height: 32, padding: '0 0.75rem', fontSize: '0.75rem' }}
+                    onClick={() => {
+                      const tr = trees.find((x) => x.exerciseId === ex.id)!;
+                      setActiveTree(tr);
+                      setTreeNode(tr.root);
+                      setSelected(null);
+                    }}
+                  >
+                    {bi(ex.name)}
+                  </button>
+                ))}
+              </div>
+              {activeTree && currentTreeNode && (
+                <div className="stack" style={{ gap: 6, borderTop: '1px solid var(--border)', paddingTop: 8 }}>
+                  <p style={{ fontSize: '0.85rem', margin: 0 }}>{bi(currentTreeNode.question)}</p>
+                  <div className="row" style={{ gap: 6 }}>
+                    <button
+                      className="chip chip-ok"
+                      style={{ flex: 1, height: 34, justifyContent: 'center', fontSize: '0.78rem' }}
+                      onClick={() => {
+                        const next = currentTreeNode.yes;
+                        setTreeNode(next === 'fix' ? null : next);
+                      }}
+                    >
+                      {t('common.yes')}
+                    </button>
+                    <button
+                      className="chip chip-error"
+                      style={{ flex: 1, height: 34, justifyContent: 'center', fontSize: '0.78rem' }}
+                      onClick={() => {
+                        const next = currentTreeNode.no;
+                        setTreeNode(next === 'fix' ? null : next);
+                      }}
+                    >
+                      {t('common.no')}
+                    </button>
+                  </div>
+                  {!treeNode && currentTreeNode.fix && (
+                    <div className="card-glow stack" style={{ gap: 6, ...glow('var(--accent-ok)'), padding: '0.75rem 1rem', marginTop: 4 }}>
+                      <p style={{ fontSize: '0.82rem', margin: 0 }}>{bi(currentTreeNode.fix.text)}</p>
+                      <button style={{ fontSize: '0.72rem', marginTop: 6 }} onClick={() => setActiveTree(null)}>
+                        {t('common.close')}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '0.75rem' }} className="lab-grid">
-        <div className="card" style={{ padding: 0, overflow: 'hidden', position: 'relative', minHeight: 420 }}>
+          {/* Muscle panel */}
+          {selected && classification && (
+            <div className="diagnostic-drawer stack" style={{ gap: 0, minHeight: 340 }}>
+              <div className="drawer-header row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 800 }}>{bi(selected.name)}</span>
+                <Target size={14} style={{ color: 'var(--accent-ok)' }} />
+              </div>
+              <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
+                  <span className="chip" style={{ fontSize: '0.68rem' }}>{t(`anatomy.regions.${selected.region}` as 'anatomy.regions.anterior')}</span>
+                  <span className="chip" style={{ fontSize: '0.68rem' }}>{selected.depth === 'deep' ? t('anatomy.layer.deep') : t('anatomy.layer.superficial')}</span>
+                  <span className="chip num" style={{ fontSize: '0.68rem' }}>{selected.fiberAngleDeg}°</span>
+                </div>
+                {subs.map((s) => (
+                  <div key={s.id} className="stack" style={{ gap: 2 }}>
+                    <div className="row" style={{ justifyContent: 'space-between' }}>
+                      <strong style={{ fontSize: '0.78rem' }}>{bi(s.name)}</strong>
+                      <span className={`chip ${s.evidence === 'HIGH' ? 'chip-ok' : s.evidence === 'MODERATE' ? 'chip-data' : 'chip-warn'}`} style={{ fontSize: '0.68rem' }}>
+                        {t(`common.evidence.${s.evidence.toLowerCase()}` as 'common.evidence.high')}
+                      </span>
+                    </div>
+                    {s.actions.map((a, i) => (
+                      <span key={i} style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }} className="cell-wrap">
+                        • {bi(a)}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+                {(['target', 'synergist', 'stabilizer'] as const).map((role) => {
+                  const list = classification[role];
+                  if (!list.length) return null;
+                  return (
+                    <div key={role} className="stack" style={{ gap: 2 }}>
+                      <strong style={{ fontSize: '0.78rem', color: role === 'target' ? 'var(--accent-ok)' : 'var(--text-muted)' }}>{t(`anatomy.${role}` as 'anatomy.target')} ({list.length})</strong>
+                      <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
+                        {list.slice(0, 8).map((ex) => {
+                          const contraindicated = painShield && painResult.contraindicated.some((c) => c.id === ex.id);
+                          return (
+                            <span key={ex.id} className={`chip ${contraindicated ? 'chip-error' : ''}`} title={contraindicated ? t('anatomy.contraindicated') : undefined} style={{ fontSize: '0.72rem' }}>
+                              {contraindicated && '🛡 '}
+                              {bi(ex.name)}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+                {painShield && painResult.protocols.length > 0 && (
+                  <div className="stack" style={{ gap: 2 }}>
+                    <strong style={{ fontSize: '0.78rem', color: 'var(--accent-warn)' }}>{t('anatomy.protocol')}</strong>
+                    {painResult.protocols.map((p, i) => (
+                      <span key={i} style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }} className="cell-wrap">{p}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          {!selected && !activeTree && (
+            <div className="card-glow stack" style={{ gap: 6, alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', textAlign: 'center', ...glow('var(--accent-data)') }}>
+              <Stethoscope size={32} style={{ color: 'var(--text-muted)', opacity: 0.5 }} />
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('anatomy.selectMuscle')}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Right: studio-framed 3D viewport */}
+        <div className="studio-frame stack" style={{ minHeight: 520, padding: 0, gap: 0, position: 'relative', overflow: 'hidden' }}>
           <Suspense
             fallback={
-              <div className="row" style={{ height: 420, justifyContent: 'center', color: 'var(--text-muted)' }}>
-                {t('common.loading')}
-              </div>
+              <div className="row" style={{ height: 520, justifyContent: 'center', color: 'var(--text-muted)' }}>{t('common.loading')}</div>
             }
           >
             <AnatomyScene
@@ -134,127 +278,7 @@ export function AnatomyLab() {
             />
           </Suspense>
           {!selected && !activeTree && (
-            <p style={{ position: 'absolute', bottom: 8, insetInlineEnd: 12, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-              {t('anatomy.selectMuscle')}
-            </p>
-          )}
-        </div>
-
-        <div className="stack">
-          {/* Diagnostic tree launcher */}
-          <div className="card stack">
-            <h2 style={{ fontSize: '0.9rem', fontWeight: 700 }}>{t('anatomy.whyNotWorking')}</h2>
-            <div className="row" style={{ flexWrap: 'wrap' }}>
-              {treeExercises.map((ex) => (
-                <button
-                  key={ex.id}
-                  className={`chip ${activeTree?.exerciseId === ex.id ? 'chip-data' : ''}`}
-                  onClick={() => {
-                    const tr = trees.find((x) => x.exerciseId === ex.id)!;
-                    setActiveTree(tr);
-                    setTreeNode(tr.root);
-                    setSelected(null);
-                  }}
-                >
-                  {bi(ex.name)}
-                </button>
-              ))}
-            </div>
-
-            {activeTree && currentTreeNode && (
-              <div className="stack" style={{ gap: 6 }}>
-                <p style={{ fontSize: '0.85rem' }}>{bi(currentTreeNode.question)}</p>
-                <div className="row">
-                  <button
-                    className="chip chip-ok"
-                    onClick={() => {
-                      const next = currentTreeNode.yes;
-                      setTreeNode(next === 'fix' ? null : next);
-                    }}
-                  >
-                    {t('common.yes')}
-                  </button>
-                  <button
-                    className="chip chip-error"
-                    onClick={() => {
-                      const next = currentTreeNode.no;
-                      setTreeNode(next === 'fix' ? null : next);
-                    }}
-                  >
-                    {t('common.no')}
-                  </button>
-                </div>
-                {!treeNode && currentTreeNode.fix && (
-                  <div className="card" style={{ borderColor: 'var(--accent-ok)' }}>
-                    <p style={{ fontSize: '0.82rem' }}>{bi(currentTreeNode.fix.text)}</p>
-                    <button style={{ fontSize: '0.72rem', marginTop: 6 }} onClick={() => setActiveTree(null)}>
-                      {t('common.close')}
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Muscle panel */}
-          {selected && classification && (
-            <div className="card stack">
-              <h2 style={{ fontSize: '1rem', fontWeight: 800 }}>{bi(selected.name)}</h2>
-              <div className="row" style={{ flexWrap: 'wrap', fontSize: '0.72rem' }}>
-                <span className="chip">{t(`anatomy.regions.${selected.region}` as 'anatomy.regions.anterior')}</span>
-                <span className="chip">{selected.depth === 'deep' ? t('anatomy.layer.deep') : t('anatomy.layer.superficial')}</span>
-                <span className="chip num">{selected.fiberAngleDeg}°</span>
-              </div>
-              {subs.map((s) => (
-                <div key={s.id} className="stack" style={{ gap: 2 }}>
-                  <div className="row" style={{ justifyContent: 'space-between' }}>
-                    <strong style={{ fontSize: '0.8rem' }}>{bi(s.name)}</strong>
-                    <span className={`chip ${s.evidence === 'HIGH' ? 'chip-ok' : s.evidence === 'MODERATE' ? 'chip-data' : 'chip-warn'}`}>
-                      {t(`common.evidence.${s.evidence.toLowerCase()}` as 'common.evidence.high')}
-                    </span>
-                  </div>
-                  {s.actions.map((a, i) => (
-                    <span key={i} style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                      • {bi(a)}
-                    </span>
-                  ))}
-                </div>
-              ))}
-
-              {(['target', 'synergist', 'stabilizer'] as const).map((role) => {
-                const list = classification[role];
-                if (!list.length) return null;
-                return (
-                  <div key={role} className="stack" style={{ gap: 2 }}>
-                    <strong style={{ fontSize: '0.78rem', color: role === 'target' ? 'var(--accent-ok)' : 'var(--text-muted)' }}>
-                      {t(`anatomy.${role}` as 'anatomy.target')} ({list.length})
-                    </strong>
-                    <div className="row" style={{ flexWrap: 'wrap' }}>
-                      {list.slice(0, 8).map((ex) => {
-                        const contraindicated = painShield && painResult.contraindicated.some((c) => c.id === ex.id);
-                        return (
-                          <span key={ex.id} className={`chip ${contraindicated ? 'chip-error' : ''}`} title={contraindicated ? t('anatomy.contraindicated') : undefined}>
-                            {contraindicated && '🛡 '}
-                            {bi(ex.name)}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-
-              {painShield && painResult.protocols.length > 0 && (
-                <div className="stack" style={{ gap: 2 }}>
-                  <strong style={{ fontSize: '0.78rem', color: 'var(--accent-warn)' }}>{t('anatomy.protocol')}</strong>
-                  {painResult.protocols.map((p, i) => (
-                    <span key={i} style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                      {p}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
+            <p style={{ position: 'absolute', bottom: 14, insetInlineEnd: 16, fontSize: '0.72rem', color: 'var(--text-muted)', zIndex: 5, pointerEvents: 'none' }}>{t('anatomy.selectMuscle')}</p>
           )}
         </div>
       </div>
@@ -262,6 +286,7 @@ export function AnatomyLab() {
       <style>{`
         @media (max-width: 800px) {
           .lab-grid { grid-template-columns: 1fr !important; }
+          .studio-frame { min-height: 340 !important; }
         }
       `}</style>
     </div>
