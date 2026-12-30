@@ -101,7 +101,7 @@ export interface FoodLocal {
   per100g: { kcal: number; proteinG: number; carbsG: number; fatG: number; fiberG?: number };
   budgetTier: 1 | 2 | 3; // 1: Budget/اقتصادي, 2: Balanced/متوازن, 3: High/عالي. priceEGP is BANNED.
   season?: string;
-  source: 'usda' | 'local_estimate';
+  source: 'usda' | 'local_estimate' | 'openfoodfacts' | 'custom';
 }
 
 export interface WorkoutSet {
@@ -156,3 +156,4 @@ export interface AppMeta {
 
 export type Goal = 'cut' | 'maintain' | 'bulk';
 export type Experience = 'beginner' | 'intermediate' | 'advanced';
+export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snack';

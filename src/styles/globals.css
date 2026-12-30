@@ -9,32 +9,35 @@
 @import '@fontsource/inter/700.css';
 
 /*
- * FORMOS design system — "Precision Lab".
- * Palette tokens are mirrored in src/styles/tokens.ts (single source of truth for
- * both Tailwind and Three.js materials). Exact hex values — no exceptions.
+ * FORMOS design system — "Dark Athletic".
+ * Calm, comfortable, modern deep-slate look (MyFitnessPal / Hevy / Apple Fitness+ surface).
+ * Palette tokens mirrored in src/styles/tokens.ts — single source of truth for
+ * Tailwind, globals.css, and Three.js materials. Exact hex values — no exceptions.
  */
 @theme {
-  --color-bg-oled: #0a0d10;
-  --color-surface: #141920;
-  --color-border: #222b35;
-  --color-ok: #22c55e;
-  --color-data: #06b6d4;
-  --color-error: #ef4444;
-  --color-warn: #f59e0b;
-  --color-text: #e6edf3;
-  --color-muted: #8b98a5;
+  --color-bg-oled: #0B0F14;
+  --color-surface: #121821;
+  --color-elevated: #18202C;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-accent-ok: #10B981;
+  --color-accent-data: #0EA5E9;
+  --color-accent-warn: #F59E0B;
+  --color-accent-error: #EF4444;
+  --color-text: #F8FAFC;
+  --color-muted: #94A3B8;
   --font-sans: 'Inter', 'Cairo', system-ui, sans-serif;
   --font-arabic: 'Cairo', 'Inter', system-ui, sans-serif;
 }
 
 :root {
-  --bg-oled: #0a0d10;
-  --surface: #141920;
-  --border: #222b35;
-  --accent-ok: #22c55e;
-  --accent-data: #06b6d4;
-  --accent-error: #ef4444;
-  --accent-warn: #f59e0b;
+  --bg-oled: #0B0F14;
+  --surface: #121821;
+  --elevated: #18202C;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent-ok: #10B981;
+  --accent-data: #0EA5E9;
+  --accent-warn: #F59E0B;
+  --accent-error: #EF4444;
 }
 
 html {
@@ -63,7 +66,15 @@ table th {
   font-family: 'Inter', var(--font-arabic);
 }
 
-/* Arabic strings run 2–3× longer: every card/table cell wraps or truncates (§10). */
+/* Always-LTR isolated numbers so RTL UI never reverses "180 kcal · P 14g · C 22g · F 3g". */
+.dir-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  font-family: 'Inter', var(--font-arabic);
+}
+
+/* Arabic strings run 2–3× longer: every card/table cell wraps. */
 .card,
 .cell-wrap {
   overflow-wrap: anywhere;
@@ -73,7 +84,14 @@ table th {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.card-elevated {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 1rem;
 }
 
@@ -93,13 +111,79 @@ table th {
   min-width: 0;
 }
 
+/* Comfortable CTA button — whitespace-nowrap, inline-flex, centered, so Arabic never overflows. */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 0.625rem 1.125rem;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms, transform 60ms;
+  outline: none;
+}
+button:hover,
+.btn:hover {
+  border-color: var(--accent-data);
+}
+button:active,
+.btn:active {
+  transform: scale(0.985);
+}
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent-ok);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--accent-ok);
+  color: #052E22;
+  border-color: var(--accent-ok);
+}
+.btn-primary:hover {
+  background: #34D399;
+}
+.btn-outline {
+  background: transparent;
+}
+.btn-outline:hover {
+  background: color-mix(in srgb, var(--surface) 90%, white);
+}
+.btn-danger {
+  border-color: var(--accent-error);
+  color: var(--accent-error);
+}
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--accent-error) 12%, var(--surface));
+}
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  border-radius: 8px;
+}
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+/* Chips */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.125rem 0.625rem;
+  padding: 0.1875rem 0.6875rem;
   font-size: 0.75rem;
   background: color-mix(in srgb, var(--surface) 80%, black);
 }
@@ -108,43 +192,23 @@ table th {
 .chip-error { color: var(--accent-error); border-color: color-mix(in srgb, var(--accent-error) 40%, var(--border)); }
 .chip-warn { color: var(--accent-warn); border-color: color-mix(in srgb, var(--accent-warn) 40%, var(--border)); }
 
-button,
-.btn {
+input,
+select {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--color-text);
   border-radius: 10px;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  cursor: pointer;
-  transition: border-color 150ms, background 150ms;
-}
-button:hover,
-.btn:hover {
-  border-color: var(--accent-data);
-}
-.btn-primary {
-  background: color-mix(in srgb, var(--accent-data) 18%, var(--surface));
-  border-color: var(--accent-data);
-}
-.btn-danger {
-  border-color: var(--accent-error);
-  color: var(--accent-error);
-}
-
-input,
-select {
-  background: var(--bg-oled);
-  border: 1px solid var(--border);
-  color: var(--color-text);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 0.85rem;
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
+input::placeholder {
+  color: color-mix(in srgb, var(--text-muted) 60%);
+}
 input:focus,
 select:focus {
-  outline: 1px solid var(--accent-data);
+  outline: 2px solid var(--accent-ok);
+  border-color: transparent;
 }
 
 /* Mirrored icons flip via dir-aware rendering (§3.2). */
@@ -170,7 +234,20 @@ select:focus {
   }
 }
 
-/* ── Precision Lab additions ── */
+@media (max-width: 768px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento > * { grid-column: 1 / -1; }
+}
+
+/* ── Dark Athletic additions ── */
+
+/* Balanced workspace container: max-w-7xl mx-auto — zero dead black voids. */
+.workspace {
+  margin-inline: auto;
+  max-width: 80rem; /* 7xl */
+  width: 100%;
+  padding-inline: 1rem;
+}
 
 /* Bento grid container: max-w-7xl mx-auto, 12-col grid, balanced gaps. */
 .bento {
@@ -178,7 +255,7 @@ select:focus {
   grid-template-columns: repeat(12, 1fr);
   gap: 1rem;
   width: 100%;
-  max-width: 72rem;
+  max-width: 80rem;
   margin-inline: auto;
 }
 
@@ -256,13 +333,13 @@ select:focus {
 .segment-mav { background: var(--accent-data); }
 .segment-mrv { background: var(--accent-error); }
 
-/* Studio frame for 3D viewport */
+/* Studio frame for 3D viewport — soft radial spotlight backdrop. */
 .studio-frame {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, #06b6d4 12%, transparent), var(--bg-oled));
+  background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, #0EA5E9 12%, transparent), var(--bg-oled));
 }
 .studio-frame::after {
   content: '';
@@ -285,7 +362,7 @@ select:focus {
   backdrop-filter: blur(8px);
 }
 
-/* Compact bottom nav (mobile) */
+/* Compact bottom nav (mobile only) */
 .bottom-nav {
   position: fixed;
   inset-inline: 0;
@@ -330,7 +407,7 @@ select:focus {
   background: color-mix(in srgb, var(--surface) 80%, black);
 }
 
-/* Sidebar rail (desktop) */
+/* Sidebar rail (desktop only) */
 .sidebar {
   position: fixed;
   inset-block: 0;
@@ -378,4 +455,44 @@ select:focus {
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
   font-family: 'Inter', var(--font-arabic);
+}
+
+/* Sidebar hidden on mobile; bottom nav hidden on desktop — single nav at every breakpoint. */
+@media (max-width: 768px) {
+  .sidebar { display: none !important; }
+}
+@media (min-width: 769px) {
+  .bottom-nav { display: none !important; }
+}
+
+/* Bottom sheet / drawer slide-in (mobile anatomy exercise sheet) */
+.bottom-sheet {
+  position: fixed;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  padding: 1rem 1rem 2rem;
+  z-index: 70;
+  box-shadow: 0 -20px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Toast for add-to-workout confirmations */
+.toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  bottom: 2rem;
+  transform: translatex(-50%);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  z-index: 80;
+  backdrop-filter: blur(8px);
 }

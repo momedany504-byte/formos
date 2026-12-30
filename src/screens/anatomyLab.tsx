@@ -1,10 +1,11 @@
-// 3D Anatomy Lab (§9.3) — lazy-loaded canvas, layer toggle, muscle side panel with
-// Target/Synergist/Stabilizer classification, diagnostic trees with animated 3D arrows,
-// Pain Shield overlay. Precision Lab: studio-framed viewport + interactive drawer.
-
-import { lazy, Suspense, useMemo, useState } from 'react';
-import { Shield, Layers, Stethoscope, Target, AlertTriangle } from 'lucide-react';
+// 3D Anatomy Lab (§4) — studio-grade viewport with spotlight backdrop, frosted
+// HUD camera controls ( surface/deep · reset · front · back ), emissive muscle
+// selection, and a side drawer (desktop) / bottom sheet (mobile) listing all
+// matched exercises from the live exercise library.
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Shield, Stethoscope, Target, AlertTriangle, RefreshCw, Camera } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
+import { AnatomyScene, type AnatomySceneHandle } from '../three/AnatomyScene';
 import { glow } from '../components/glow';
 import { applyPainShield } from '../engines/fatigueEngine';
 import { classifyExercises, getSubdivisions } from '../engines/biomechEngine';
@@ -14,33 +15,42 @@ import subdivisionsJson from '../data/subdivisions.json';
 import exercisesJson from '../data/exercises.json';
 import treesJson from '../data/diagnostic_trees.json';
 import painJson from '../data/pain_matrix.json';
+import { fetchExercises, exercisesForMuscle, type LibraryExercise } from '../services/exerciseLibrary';
+import { MotionPlayer } from '../components/MotionPlayer';
 import type { DiagnosticTree, Exercise, ForceArrow as ForceArrowData, Muscle, MuscleSubdivision, PainFlag } from '../types';
-
-const AnatomyScene = lazy(() => import('../three/AnatomyScene').then((m) => ({ default: m.AnatomyScene })));
 
 const muscles = musclesJson as Muscle[];
 const subdivisions = subdivisionsJson as MuscleSubdivision[];
-const exercises = exercisesJson as Exercise[];
+const localExercises = exercisesJson as Exercise[];
 const trees = treesJson as unknown as DiagnosticTree[];
 const painMatrix = painJson as PainFlag[];
 
-/** Map a muscle id → its fallback mesh node names (base + _L variant). */
 function meshNamesForMuscle(m: Muscle): string[] {
   return [m.meshId, `${m.meshId}_L`];
 }
 
+const VIEWPORT_HEIGHT = { desktop: 640, mobile: 440 };
+
 export function AnatomyLab() {
   const { t, bi, lang } = useLang();
   const settings = useSettings();
+  const sceneRef = useRef<AnatomySceneHandle>(null);
   const [layer, setLayer] = useState<'superficial' | 'deep'>('superficial');
   const [selected, setSelected] = useState<Muscle | null>(null);
   const [painShield, setPainShield] = useState(false);
   const [activeTree, setActiveTree] = useState<DiagnosticTree | null>(null);
   const [treeNode, setTreeNode] = useState<string | null>(null);
+  const [library, setLibrary] = useState<LibraryExercise[] | null>(null);
+  const [libLoading, setLibLoading] = useState(false);
+  const [sheetExercise, setSheetExercise] = useState<LibraryExercise | null>(null);
+
+  useEffect(() => {
+    setLibLoading(true);
+    void fetchExercises().then((lib) => { setLibrary(lib); setLibLoading(false); });
+  }, []);
 
   const painResult = useMemo(
-    () =>
-      applyPainShield(exercises, settings.injuries, painMatrix, (b) => b[lang]),
+    () => applyPainShield(localExercises, settings.injuries, painMatrix, (b) => b[lang]),
     [settings.injuries, lang],
   );
 
@@ -60,10 +70,7 @@ export function AnatomyLab() {
     };
   }, [painShield, painMuscleIds]);
 
-  const classification = useMemo(
-    () => (selected ? classifyExercises(exercises, selected.id) : null),
-    [selected],
-  );
+  const classification = useMemo(() => (selected ? classifyExercises(localExercises, selected.id) : null), [selected]);
   const subs = useMemo(() => (selected ? getSubdivisions(subdivisions, selected.id) : []), [selected]);
 
   const currentTreeNode = activeTree && treeNode ? activeTree.nodes[treeNode] : null;
@@ -82,13 +89,22 @@ export function AnatomyLab() {
       setSelected(m);
       setActiveTree(null);
       setTreeNode(null);
+      setSheetExercise(null);
     }
   };
 
   const treeExercises = useMemo(
-    () => trees.map((tr) => exercises.find((e) => e.id === tr.exerciseId)!).filter(Boolean),
+    () => trees.map((tr) => localExercises.find((e) => e.id === tr.exerciseId)!).filter(Boolean),
     [],
   );
+
+  const matched = useMemo(() => {
+    if (!selected || !library) return [];
+    return exercisesForMuscle(library, selected.id);
+  }, [selected, library]);
+
+  const handleExercise = (ex: LibraryExercise) => setSheetExercise(ex);
+  const treeExercisesLocal = treeExercises;
 
   return (
     <div className="stack" style={{ gap: '0.75rem', overflow: 'hidden' }}>
@@ -104,7 +120,7 @@ export function AnatomyLab() {
               onClick={() => setLayer('superficial')}
               style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
             >
-              <Layers size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.layer.superficial')}
+              <Stethoscope size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.layer.superficial')}
             </button>
             <button
               className={`chip ${layer === 'deep' ? 'chip-data' : ''}`}
@@ -121,6 +137,30 @@ export function AnatomyLab() {
             >
               <Shield size={14} style={{ marginInlineEnd: 4 }} /> 🛡 {t('anatomy.painShield')}
             </button>
+            <button
+              className="chip chip-data"
+              onClick={() => sceneRef.current?.resetView()}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+              title={t('anatomy.reset')}
+            >
+              <RefreshCw size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.reset')}
+            </button>
+            <button
+              className="chip"
+              onClick={() => sceneRef.current?.frontView()}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+              title={t('anatomy.front')}
+            >
+              <Camera size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.front')}
+            </button>
+            <button
+              className="chip mirror"
+              onClick={() => sceneRef.current?.backView()}
+              style={{ height: 32, padding: '0 0.6rem', fontSize: '0.72rem' }}
+              title={t('anatomy.back')}
+            >
+              <Camera size={14} style={{ marginInlineEnd: 4 }} /> {t('anatomy.back')}
+            </button>
           </div>
         </div>
         {painShield && settings.injuries.length > 0 && (
@@ -128,10 +168,9 @@ export function AnatomyLab() {
         )}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: '0.75rem', alignItems: 'start' }} className="lab-grid">
-        {/* Left: interactive diagnostic drawer + muscle panel */}
+      <div className="lab-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 340px) minmax(0, 1fr)', gap: '0.75rem', alignItems: 'start' }}>
+        {/* Left: diagnostic drawer + muscle panel + exercises */}
         <div className="stack" style={{ gap: '0.75rem' }}>
-          {/* Diagnostic tree launcher — interactive drawer */}
           <div className="diagnostic-drawer stack" style={{ gap: 0, minHeight: 300 }}>
             <div className="drawer-header row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 800 }}>{t('anatomy.whyNotWorking')}</span>
@@ -139,7 +178,7 @@ export function AnatomyLab() {
             </div>
             <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
-                {treeExercises.map((ex) => (
+                {treeExercisesLocal.map((ex) => (
                   <button
                     key={ex.id}
                     className={`chip ${activeTree?.exerciseId === ex.id ? 'chip-data' : ''}`}
@@ -149,6 +188,7 @@ export function AnatomyLab() {
                       setActiveTree(tr);
                       setTreeNode(tr.root);
                       setSelected(null);
+                      setSheetExercise(null);
                     }}
                   >
                     {bi(ex.name)}
@@ -249,10 +289,36 @@ export function AnatomyLab() {
                     ))}
                   </div>
                 )}
+
+                {/* Matched exercises from the live library */}
+                <div className="stack" style={{ gap: 6, borderTop: '1px solid var(--border)', paddingTop: 8 }}>
+                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong style={{ fontSize: '0.78rem' }}>{t('anatomy.exercises')}</strong>
+                    {libLoading && <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('common.loading')}</span>}
+                  </div>
+                  {libLoading ? (
+                    <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'center', padding: '1rem 0' }}>{t('common.loading')}</p>
+                  ) : matched.length === 0 ? (
+                    <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'center' }}>No exercises found for this muscle yet.</p>
+                  ) : (
+                    matched.map((ex) => (
+                      <div key={ex.id} className="row" style={{ justifyContent: 'space-between', gap: 6, padding: '4px 0', fontSize: '0.75rem' }}>
+                        <div className="cell-wrap grow row" style={{ gap: 6 }}>
+                          <strong className="cell-wrap">{ex.name[lang]}</strong>
+                          <span className="chip" style={{ fontSize: '0.65rem' }}>{ex.equipment[0] ?? 'Bodyweight'}</span>
+                          <span className={`chip ${ex.level === 1 ? 'chip-ok' : ex.level === 2 ? 'chip-data' : 'chip-warn'}`} style={{ fontSize: '0.65rem' }}>{t('common.difficulty')} {ex.level}</span>
+                        </div>
+                        <button className="btn-sm" onClick={() => handleExercise(ex)} style={{ height: 32, padding: '0 0.75rem' }}>
+                          {t('anatomy.motion.title')}
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
             </div>
           )}
-          {!selected && !activeTree && (
+          {!selected && !activeTree && libLoading === false && (
             <div className="card-glow stack" style={{ gap: 6, alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', textAlign: 'center', ...glow('var(--accent-data)') }}>
               <Stethoscope size={32} style={{ color: 'var(--text-muted)', opacity: 0.5 }} />
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('anatomy.selectMuscle')}</span>
@@ -261,20 +327,23 @@ export function AnatomyLab() {
         </div>
 
         {/* Right: studio-framed 3D viewport */}
-        <div className="studio-frame stack" style={{ minHeight: 520, padding: 0, gap: 0, position: 'relative', overflow: 'hidden' }}>
+        <div className="studio-frame stack" style={{ minHeight: VIEWPORT_HEIGHT.desktop, padding: 0, gap: 0, position: 'relative', overflow: 'hidden' }}>
           <Suspense
             fallback={
-              <div className="row" style={{ height: 520, justifyContent: 'center', color: 'var(--text-muted)' }}>{t('common.loading')}</div>
+              <div className="row" style={{ height: VIEWPORT_HEIGHT.desktop, justifyContent: 'center', color: 'var(--text-muted)' }}>{t('common.loading')}</div>
             }
           >
             <AnatomyScene
+              ref={sceneRef}
               layer={layer}
               selectedMeshId={selected ? selected.meshId : null}
+              highlightMeshId={selected ? selected.meshId : null}
               onSelectMuscle={handleSelect}
               colorForMesh={colorForMesh}
               arrows={arrows}
               autoRotate={!selected}
               className=""
+              height={VIEWPORT_HEIGHT.desktop}
             />
           </Suspense>
           {!selected && !activeTree && (
@@ -283,10 +352,12 @@ export function AnatomyLab() {
         </div>
       </div>
 
+      <MotionPlayer exercise={sheetExercise!} open={!!sheetExercise} onClose={() => setSheetExercise(null)} />
+
       <style>{`
         @media (max-width: 800px) {
           .lab-grid { grid-template-columns: 1fr !important; }
-          .studio-frame { min-height: 340 !important; }
+          .studio-frame { min-height: ${VIEWPORT_HEIGHT.mobile}px !important; }
         }
       `}</style>
     </div>

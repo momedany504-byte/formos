@@ -1,6 +1,10 @@
 // App shell — hash router with sidebar rail (desktop), bento grid content area,
 // mobile bottom nav, offline banner, IDB banner.
-
+//
+// Navigation rule (§1):
+//   - Desktop (md: and up): sleek slim sidebar rail ONLY — bottom bar hidden.
+//   - Mobile: frosted-glass bottom tab bar ONLY — sidebar hidden.
+// CSS media queries in globals.css enforce the visibility swap.
 import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import { useLang } from '../i18n/useLang';
@@ -63,28 +67,30 @@ function Shell() {
       <Sidebar />
       <div className="shell-with-sidebar">
         <Banners />
-        <main style={{ flex: 1, paddingInline: '1rem', paddingBlock: '0.75rem', width: '100%' }}>
-          <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center' }}>{t('common.loading')}</div>}>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/anatomy" element={<AnatomyLab />} />
-              <Route path="/heatmap" element={<Heatmap />} />
-              <Route path="/program" element={<ProgramBuilder />} />
-              <Route path="/gym" element={<GymFloor />} />
-              <Route path="/nutrition" element={<Nutrition />} />
-              <Route path="/briefs" element={<Briefs />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/credits" element={<Credits />} />
-              <Route path="*" element={<Dashboard />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <footer className="no-print" style={{ padding: '1rem', textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)', borderTop: '1px solid var(--border)' }}>
-          {t('app.freeForever')} ·{' '}
-          <NavLink to="/credits" style={{ color: 'var(--text-muted)' }}>
-            {t('nav.credits')}
-          </NavLink>
-        </footer>
+        <div className="workspace">
+          <main style={{ flex: 1, paddingInline: '1rem', paddingBlock: '0.75rem', width: '100%' }}>
+            <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center' }}>{t('common.loading')}</div>}>
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/anatomy" element={<AnatomyLab />} />
+                <Route path="/heatmap" element={<Heatmap />} />
+                <Route path="/program" element={<ProgramBuilder />} />
+                <Route path="/gym" element={<GymFloor />} />
+                <Route path="/nutrition" element={<Nutrition />} />
+                <Route path="/briefs" element={<Briefs />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/credits" element={<Credits />} />
+                <Route path="*" element={<Dashboard />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <footer className="no-print" style={{ padding: '1rem', textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)', borderTop: '1px solid var(--border)' }}>
+            {t('app.freeForever')} ·{' '}
+            <NavLink to="/credits" style={{ color: 'var(--text-muted)' }}>
+              {t('nav.credits')}
+            </NavLink>
+          </footer>
+        </div>
       </div>
       <BottomNav />
     </div>
