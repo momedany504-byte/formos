@@ -1,0 +1,67 @@
+[
+ {
+    "joint": "shoulder_anterior",
+    "name": { "ar": "ألم الكتف الأمامي", "en": "Anterior shoulder pain" },
+    "contraindicatedExerciseIds": ["cable_fly", "incline_bench_press", "dip"],
+    "modifications": [
+      { "exerciseId": "bench_press", "change": { "ar": "قبضة أضيق أو محايدة + لاندماين برس بدل البار الحر عند الألم.", "en": "Narrower/neutral grip; landmine press instead of the free bar while symptomatic." } },
+      { "exerciseId": "cable_fly", "change": { "ar": "تجنب الإطالة تحت الحمل العميق — قف قرب نقطة التقاء الذراعين بدلًا من خلفها.", "en": "Avoid end-range loaded stretch — stop where the hands meet instead of behind them." } },
+      { "exerciseId": "lat_pulldown", "change": { "ar": "قبضة محايدة (ضيقة) تقلل دورانه داخلي للكتف.", "en": "Neutral (narrow) grip reduces shoulder internal rotation." } }
+    ],
+    "protocol": { "ar": "قلل المدى المريح، حافظ على قوة معتدلة، وأضف تمارين دوامة خارجة خفيفة للكتف.", "en": "Reduce to a pain-free range, keep moderate loading, and add light shoulder external-rotation work." }
+  },
+  {
+    "joint": "elbow_lateral",
+    "name": { "ar": "مرفق tennis (خارجي)", "en": "Tennis elbow (lateral epicondylalgia)" },
+    "contraindicatedExerciseIds": ["reverse_curl"],
+    "modifications": [
+      { "exerciseId": "biceps_curl", "change": { "ar": "قبضة محايدة/هامر — تجنب الالتفاف الكامل الثقيل.", "en": "Neutral/hammer grip — avoid heavy full supination." } },
+      { "exerciseId": "triceps_pushdown", "change": { "ar": "حبال بمرفقين مريحة وبدون ضغط رسغ زائد.", "en": "Rope attachment, relaxed wrists, no heavy wrist extension." } },
+      { "exerciseId": "farmers_carry", "change": { "ar": "قلل مدة الإمساك أو استخدم قبضات مساعدة (straps).", "en": "Shorter holds or use lifting straps to reduce gripping." } }
+    ],
+    "protocol": { "ar": "بروتوكول تايلر: تمرين إكستينشن رسغ مركزي بـ flexer bar، ٣ مرات أسبوعيًا، ٨–١٢ أسبوعًا بتدرج بطيء.", "en": "Tyler Protocol: eccentric wrist extension with a flexer bar, 3×/week, 8–12 weeks with slow progression." }
+  },
+  {
+    "joint": "elbow_medial",
+    "name": { "ar": "مرفق golfer (داخلي)", "en": "Golfer's elbow (medial epicondylalgia)" },
+    "contraindicatedExerciseIds": ["hammer_curl"],
+    "modifications": [
+      { "exerciseId": "biceps_curl", "change": { "ar": "قبضة محايدة وتخفيف الوزن مع ثبات الرسغ.", "en": "Neutral grip, lighter weight, stiff wrist." } },
+      { "exerciseId": "pull_up", "change": { "ar": "استخدم strapping خفيف أو بدائل بقبضة محايدة.", "en": "Light wrist wrap or neutral-grip substitutes." } }
+    ],
+    "protocol": { "ar": "عكس نمط تايلر: إكستينشن رسغ مركزية ببطء (flexor eccentric)، ٣×/أسبوع، ٨–١٢ أسبوعًا.", "en": "Tyler-style reversed: slow eccentric wrist flexion work, 3×/week, 8–12 weeks." }
+  },
+  {
+    "joint": "lumbar",
+    "name": { "ar": "ألم أسفل الظهر", "en": "Low back pain" },
+    "contraindicatedExerciseIds": ["good_morning", "barbell_row"],
+    "modifications": [
+      { "exerciseId": "romanian_deadlift", "change": { "ar": "عند الأعراض: RDL بوزن أخف أو هينج بكيبل بدل الديدليفت التقليدي.", "en": "While symptomatic: lighter RDL or cable hinge instead of conventional deadlift." } },
+      { "exerciseId": "squat", "change": { "ar": "بديل proximal: box squat بمدى مريح أو belt خفيف.", "en": "Prefer proximal loading: box squat in a pain-free range, light belt." } },
+      { "exerciseId": "plank", "change": { "ar": "استمر — البلانك آمن ومفضل على انثناء العمود المحمّل.", "en": "Keep it — planks are preferred over loaded spinal flexion." } }
+    ],
+    "protocol": { "ar": "McGill Big 3 يوميًا: bird-dog, side plank، curl-up — بروتوكول ثبات جذع.", "en": "McGill Big 3 daily: bird-dog, side plank, curl-up — a spinal-stability protocol." }
+  },
+  {
+    "joint": "knee",
+    "name": { "ar": "ألم الركبة / PFPS", "en": "Knee pain / PFPS" },
+    "contraindicatedExerciseIds": [],
+    "modifications": [
+      { "exerciseId": "squat", "change": { "ar": "نصف مدى أو box squat داخل مدى بلا ألم.", "en": "Partial or box squats within a pain-free range." } },
+      { "exerciseId": "leg_extension", "change": { "ar": "قصر المدى: ٩٠°→٤٥° فقط، وتجنب آخر ٤٥° المحمّلة.", "en": "Restrict range: 90°→45° only; avoid the terminal loaded 45–0°." } },
+      { "exerciseId": "leg_press", "change": { "ar": "ضع القدمين أعلى قليلًا ومدى مريح بدون قفل.", "en": "Higher foot placement, comfortable range, no lockout grind." } }
+    ],
+    "protocol": { "ar": "تقوية الورك/الألوية + أيزومترك تدريجي في المدى المؤلم ثم توسيعه.", "en": "Hip/glute strengthening plus progressive isometrics at the painful angle, then expanding the range." }
+  },
+  {
+    "joint": "wrist",
+    "name": { "ar": "ألم الرسغ", "en": "Wrist pain" },
+    "contraindicatedExerciseIds": ["reverse_curl"],
+    "modifications": [
+      { "exerciseId": "bench_press", "change": { "ar": "قبضة محايدة/مقابض تراب (trap bars) أو dummy bars.", "en": "Neutral wrists via trap/dummy bars." } },
+      { "exerciseId": "push_up_dumbbell", "change": { "ar": "استخدم قبضات أو دamboles بقبضة محايدة.", "en": "Use handles or dumbbells with neutral grip." } },
+      { "exerciseId": "plank", "change": { "ar": "بلانك على الساعدين بدل الكفين إذا كان الرسغ مؤلمًا.", "en": "Forearm plank instead of a straight-arm plank." } }
+    ],
+    "protocol": { "ar": "لفّات رسغ خفيفة + تقوية بسط/ثني الرسغ بأوزان خفيفة جدًا.", "en": "Light wrist wraps plus very light flexor/extensor strengthening." }
+  }
+]

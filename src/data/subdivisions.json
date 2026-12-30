@@ -1,0 +1,146 @@
+[
+  {
+    "id": "pec_clavicular",
+    "muscleId": "pectoralis_major",
+    "name": { "ar": "الصدري الترقوي", "en": "Clavicular (Upper) Pec" },
+    "fiberAngleDeg": 35,
+    "meshIds": ["muscle_pectoralis_major"],
+    "actions": [
+      { "ar": "ضم الكتف من أعلى", "en": "shoulder horizontal adduction from flexed position" },
+      { "ar": "دوران داخلي للكتف", "en": "shoulder internal rotation" }
+    ],
+    "evidence": "HIGH"
+  },
+  {
+    "id": "pec_sternal",
+    "muscleId": "pectoralis_major",
+    "name": { "ar": "الصدري العكبي", "en": "Sternal (Lower/Mid) Pec" },
+    "fiberAngleDeg": 15,
+    "meshIds": ["muscle_pectoralis_major"],
+    "actions": [
+      { "ar": "ضم الكتف أفقياً", "en": "shoulder horizontal adduction" },
+      { "ar": "مرونة ثبات الجذب", "en": "resisted shoulder flexion stabilization" }
+    ],
+    "evidence": "HIGH"
+  },
+  {
+    "id": "delt_lateral_head",
+    "muscleId": "deltoid_lateral",
+    "name": { "ar": "الألياف الجانبية", "en": "Lateral Deltoid Fibers" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_deltoid_lat"],
+    "actions": [{ "ar": "إبعاد الكتف", "en": "shoulder abduction" }],
+    "evidence": "HIGH"
+  },
+  {
+    "id": "delt_rear_head",
+    "muscleId": "deltoid_posterior",
+    "name": { "ar": "الألياف الخلفية", "en": "Posterior Deltoid Fibers" },
+    "fiberAngleDeg": 145,
+    "meshIds": ["muscle_deltoid_post"],
+    "actions": [{ "ar": "تمديد الكتف وأفقي خارجي", "en": "shoulder extension & horizontal abduction" }],
+    "evidence": "HIGH"
+  },
+  {
+    "id": "quad_rectus",
+    "muscleId": "quadriceps",
+    "name": { "ar": "الرأس المستقيم للرباعية", "en": "Rectus Femoris" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_quads"],
+    "actions": [
+      { "ar": "مد الركبة", "en": "knee extension" },
+      { "ar": "ثني الورك (ثنائي المفصل)", "en": "hip flexion (biarticular)" }
+    ],
+    "evidence": "LOW"
+  },
+  {
+    "id": "quad_vastus_lateralis",
+    "muscleId": "quadriceps",
+    "name": { "ar": "الرأس الجانبي للرباعية", "en": "Vastus Lateralis" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_quads"],
+    "actions": [{ "ar": "مد الركبة", "en": "knee extension" }],
+    "evidence": "LOW"
+  },
+  {
+    "id": "quad_vastus_medialis",
+    "muscleId": "quadriceps",
+    "name": { "ar": "الرأس الإنسي للرباعية", "en": "Vastus Medialis" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_quads"],
+    "actions": [{ "ar": "مد الركبة وتثبيت الرضفة", "en": "knee extension & patellar tracking" }],
+    "evidence": "LOW"
+  },
+  {
+    "id": "hams_biceps_long",
+    "muscleId": "hamstrings",
+    "name": { "ar": "الرأس الطويل للثلاثية", "en": "Biceps Femoris (Long Head)" },
+    "fiberAngleDeg": 30,
+    "meshIds": ["muscle_hamstrings"],
+    "actions": [
+      { "ar": "ثني الركبة", "en": "knee flexion" },
+      { "ar": "تمديد الورك (ثنائي المفصل)", "en": "hip extension (biarticular)" }
+    ],
+    "evidence": "MODERATE"
+  },
+  {
+    "id": "hams_semimembranosus",
+    "muscleId": "hamstrings",
+    "name": { "ar": "شبه المنفصل", "en": "Semimembranosus" },
+    "fiberAngleDeg": 35,
+    "meshIds": ["muscle_hamstrings"],
+    "actions": [
+      { "ar": "ثني الركبة", "en": "knee flexion" },
+      { "ar": "تمديد الورك", "en": "hip extension" }
+    ],
+    "evidence": "MODERATE"
+  },
+  {
+    "id": "tri_long_head",
+    "muscleId": "triceps_brachii",
+    "name": { "ar": "الرأس الطويل للترايسبس", "en": "Triceps Long Head" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_triceps"],
+    "actions": [
+      { "ar": "مد الركبة المرفقية", "en": "elbow extension" },
+      { "ar": "تمديد الكتف (يشتغل عند الذراع فوق الرأس)", "en": "shoulder extension when arm is overhead" }
+    ],
+    "evidence": "MODERATE"
+  },
+  {
+    "id": "glute_upper",
+    "muscleId": "gluteus_maximus",
+    "name": { "ar": "الألياف العلوية للألوية", "en": "Upper Glute Fibers" },
+    "fiberAngleDeg": 55,
+    "meshIds": ["muscle_glute_max"],
+    "actions": [{ "ar": "تمديد الورك مع انفتاح طفيف", "en": "hip extension with slight abduction" }],
+    "evidence": "MODERATE"
+  },
+  {
+    "id": "glute_lower",
+    "muscleId": "gluteus_maximus",
+    "name": { "ar": "الألياف السفلية للألوية", "en": "Lower Glute Fibers" },
+    "fiberAngleDeg": 35,
+    "meshIds": ["muscle_glute_max"],
+    "actions": [{ "ar": "تمديد الورك بزاوية أفقية", "en": "hip extension at horizontal angle" }],
+    "evidence": "MODERATE"
+  },
+  {
+    "id": "abs_upper",
+    "muscleId": "rect_abdominis",
+    "name": { "ar": "الألياف العلوية للبطن", "en": "Upper Abs Fibers" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_abs"],
+    "actions": [{ "ar": "ثني الجذع العلوي", "en": "upper trunk flexion" }],
+    "evidence": "LOW"
+  },
+  {
+    "id": "abs_lower",
+    "muscleId": "rect_abdominis",
+    "name": { "ar": "الألياف السفلية للبطن", "en": "Lower Abs Fibers" },
+    "fiberAngleDeg": 90,
+    "meshIds": ["muscle_abs"],
+    "actions": [{ "ar": "ثني الجذع السفلي ورفع الحوض", "en": "lower trunk flexion / pelvic tilt" }],
+    "evidence": "LOW"
+  }
+]

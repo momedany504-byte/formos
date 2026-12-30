@@ -1,0 +1,2936 @@
+[
+ {
+  "id": "bench_press",
+  "slug": "bench-press",
+  "name": {
+   "ar": "بنش برس (Bench Press)",
+   "en": "Bench Press"
+  },
+  "movementPattern": "push_horizontal",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "pectoralis_major",
+    "subdivisionId": "pec_sternal",
+    "weight": 0.7
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.3
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.5
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis",
+   "erector_spinae"
+  ],
+  "fiberAngles": [
+   25,
+   35
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 2
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "استلقِ على البنش وثبّت لوحي الكتف على اللوحة واسحب كتفين للأسفل والخارج.",
+    "en": "Lie on the bench, pinch shoulder blades down and back, chest up."
+   },
+   {
+    "ar": "أنزل البار وسط الصدر بتحكم حتى تلامس الصدر بلطف.",
+    "en": "Lower the bar under control to mid-chest."
+   },
+   {
+    "ar": "ادفع البار للأعلى والخلف بمسار مائل قليلاً نحو الكتفين.",
+    "en": "Press up and slightly back toward the shoulders."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "رفع الكتفين عن اللوحة وفقدان ثبات لوحي الكتف.",
+     "en": "Shoulders rolling forward off the bench."
+    },
+    "wrongArrow": {
+     "from": [
+      0.35,
+      1.45,
+      0.1
+     ],
+     "to": [
+      0.35,
+      1.6,
+      0.1
+     ],
+     "color": "error"
+    },
+    "rightArrow": {
+     "from": [
+      0.35,
+      1.6,
+      0.1
+     ],
+     "to": [
+      0.35,
+      1.45,
+      0.1
+     ],
+     "color": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "id": "incline_bench_press",
+  "slug": "incline-bench-press",
+  "name": {
+   "ar": "إنكلين بنش برس (Incline Bench Press)",
+   "en": "Incline Bench Press"
+  },
+  "movementPattern": "push_horizontal",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "pectoralis_major",
+    "subdivisionId": "pec_clavicular",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.4
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   35,
+   35
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 3
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "اضبط اللوحة على ٣٠–٤٥ درجة لاستهداف الجزء الترقوي من الصدري.",
+    "en": "Set the bench at 30–45° to bias the clavicular pec."
+   },
+   {
+    "ar": "أنزل البار لأعلى الصدر (قرب الترقوة).",
+    "en": "Lower the bar to the upper chest, near the collarbone."
+   },
+   {
+    "ar": "ادفع للأعلى مع إبقاء المعصم مستقيمًا فوق المرفق.",
+    "en": "Press up keeping the wrist stacked over the elbow."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "زاوية أعلى من ٤٥° تحوّل الحمل للأمامية أكثر من الصدري.",
+     "en": "Angles above 45° shift work from pec to front delt."
+    }
+   }
+  ]
+ },
+ {
+  "id": "dumbbell_bench",
+  "slug": "dumbbell-bench",
+  "name": {
+   "ar": "دامبل بنش برس (Dumbbell Bench Press)",
+   "en": "Dumbbell Bench Press"
+  },
+  "movementPattern": "push_horizontal",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "pectoralis_major",
+    "subdivisionId": "pec_sternal",
+    "weight": 0.65
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.35
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.4
+   }
+  ],
+  "stabilizers": [
+   "obliques"
+  ],
+  "fiberAngles": [
+   25,
+   35
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "lengthenedPartialsRecommended": false,
+  "instructions": [
+   {
+    "ar": "ابدأ بالدامبلز عند الصدر وادفع للأعلى مع تقريبها قليلاً فوق الصدر.",
+    "en": "Start at chest level, press up converging slightly."
+   },
+   {
+    "ar": "اسمح بمدة أطول في مرحلة النزول للتحكم الكامل.",
+    "en": "Allow a full controlled stretch at the bottom."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "نزول قصير بدون شد في مرحلة الإطالة.",
+     "en": "Cutting the bottom range, losing the stretch."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cable_fly",
+  "slug": "cable-fly",
+  "name": {
+   "ar": "كيبل فلاي (Cable Fly)",
+   "en": "Cable Fly"
+  },
+  "movementPattern": "push_horizontal",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "pectoralis_major",
+    "weight": 1
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   25
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "lengthenedPartialsRecommended": true,
+  "instructions": [
+   {
+    "ar": "اثنِ المرفق قليلًا وثبّت الزاوية طوال الحركة.",
+    "en": "Slightly bend elbows and lock that angle throughout."
+   },
+   {
+    "ar": "اجمع الذراعين أمام الصدر بعرقلة خفيفة.",
+    "en": "Sweep arms together in front of the chest with a light squeeze."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "استخدام الوزن بثنى المرفق بدل شد الصدري.",
+     "en": "Bending elbows and turning it into a press."
+    }
+   },
+   {
+    "text": {
+     "ar": "الإفراط في الإطالة العميقة بحمل عالٍ.",
+     "en": "Going to deep end-range stretch with heavy load."
+    },
+    "wrongArrow": {
+     "from": [
+      -0.55,
+      1.3,
+      0
+     ],
+     "to": [
+      -0.75,
+      1.3,
+      0
+     ],
+     "color": "error"
+    },
+    "rightArrow": {
+     "from": [
+      -0.55,
+      1.3,
+      0
+     ],
+     "to": [
+      -0.62,
+      1.3,
+      0
+     ],
+     "color": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lat_pulldown",
+  "slug": "lat-pulldown",
+  "name": {
+   "ar": "لات بول داون (Lat Pulldown)",
+   "en": "Lat Pulldown"
+  },
+  "movementPattern": "pull_vertical",
+  "equipment": [
+   "machine_lat_pulldown"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.75
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.25
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "rhomboids",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   75,
+   85
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "قبضة أعرض من الكتفين وثبّت الجذع بميل خفيف للخلف.",
+    "en": "Grip wider than shoulders, lean back slightly, brace the torso."
+   },
+   {
+    "ar": "اسحب البار للأسفل نحو أعلى الصدر بدفع المرفقين للأسفل.",
+    "en": "Pull the bar to upper chest by driving elbows down."
+   },
+   {
+    "ar": "تحكم في العودة حتى الإطالة الكاملة فوق الرأس.",
+    "en": "Control the return to a full overhead stretch."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "سحب بالذراعين فقط بدل دفع المرفق للأسفل.",
+     "en": "Pulling with arms only instead of driving elbows down."
+    }
+   },
+   {
+    "text": {
+     "ar": "تأرجح الجذع بشدة مع وزن كبير.",
+     "en": "Momentum swinging with heavy weight."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pull_up",
+  "slug": "pull-up",
+  "name": {
+   "ar": "بول أب (Pull-up)",
+   "en": "Pull-up"
+  },
+  "movementPattern": "pull_vertical",
+  "equipment": [
+   "pullup_bar",
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.8
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.2
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "forearm_flexors",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis",
+   "obliques"
+  ],
+  "fiberAngles": [
+   75,
+   85
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 3,
+  "instructions": [
+   {
+    "ar": "تعليقة كاملة بالذراعين ممدودين وشد الكتفين للأسفل.",
+    "en": "Dead hang, then set the shoulders down before pulling."
+   },
+   {
+    "ar": "اسحب حتى يتجاوز الذقن البار وقرّب لوحي الكتف.",
+    "en": "Pull until the chin clears the bar, squeeze shoulder blades."
+   },
+   {
+    "ar": "انزل ببطء بدون ارتخاء مفاجئ.",
+    "en": "Lower slowly with control."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "بدء السحب من الإطالة العميقة فورًا بدون ضبط لوحي الكتف.",
+     "en": "Starting from a deep stretched hang without scapular set."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cable_row",
+  "slug": "cable-row",
+  "name": {
+   "ar": "كيبل رو (Cable Row / Seated Row)",
+   "en": "Cable Row"
+  },
+  "movementPattern": "pull_horizontal",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rhomboids",
+    "weight": 0.4
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "erector_spinae",
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   75,
+   120
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 2
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اجلس بقدمين ثابتتين وظهر مستقيم وثبّت الجذع.",
+    "en": "Sit with feet braced, spine neutral, torso still."
+   },
+   {
+    "ar": "اسحب المقبض نحو البطن بدفع المرفق للخلف.",
+    "en": "Pull the handle to the belly by driving elbows back."
+   },
+   {
+    "ar": "اعصر لوحي الكتف مع إبقاء الصدر مرفوعًا.",
+    "en": "Squeeze shoulder blades without collapsing the chest."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تأرجح الجذع للأمام والخلف لنقل الوزن.",
+     "en": "Swinging the torso to move the load."
+    }
+   },
+   {
+    "text": {
+     "ar": "رفع الكتفين للأذنين (shrug) بدل سحب الكتف للأسفل.",
+     "en": "Shrugging shoulders to the ears instead of setting them."
+    }
+   }
+  ]
+ },
+ {
+  "id": "barbell_row",
+  "slug": "barbell-row",
+  "name": {
+   "ar": "باربل رو (Barbell Row / Pendlay)",
+   "en": "Barbell Row"
+  },
+  "movementPattern": "pull_horizontal",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.55
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.45
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "gluteus_maximus",
+   "hamstrings"
+  ],
+  "fiberAngles": [
+   75,
+   120
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 3
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "انحنِ بزاوية ~٤٥° بظهر مستقيم وحرّك من الورك.",
+    "en": "Hinge to ~45°, flat back, move from the hips."
+   },
+   {
+    "ar": "اسحب البار نحو أسفل الصدر.",
+    "en": "Row the bar to the lower ribs."
+   },
+   {
+    "ar": "أنزل بتحكم كامل لكل تكرار (Pendlay).",
+    "en": "Reset the bar to the floor each rep (Pendlay style)."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تقوس أسفل الظهر عند الوزن الثقيل.",
+     "en": "Rounding the lower back under heavy load."
+    },
+    "wrongArrow": {
+     "from": [
+      0,
+      1,
+      -0.15
+     ],
+     "to": [
+      0,
+      0.85,
+      -0.3
+     ],
+     "color": "error"
+    },
+    "rightArrow": {
+     "from": [
+      0,
+      1,
+      -0.15
+     ],
+     "to": [
+      0,
+      0.98,
+      -0.18
+     ],
+     "color": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "id": "t_bar_row",
+  "slug": "t-bar-row",
+  "name": {
+   "ar": "تي بار رو (T-Bar Row)",
+   "en": "T-Bar Row"
+  },
+  "movementPattern": "pull_horizontal",
+  "equipment": [
+   "tbar",
+   "barbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rhomboids",
+    "weight": 0.35
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "erector_spinae"
+  ],
+  "fiberAngles": [
+   75,
+   120
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 3
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "اثبت القدمين على الجانبين وامسك المقبض بظهر مستقيم.",
+    "en": "Straddle the bar, grip the handle, spine neutral."
+   },
+   {
+    "ar": "اسحب لأعلى البطن مع ثبات الجذع.",
+    "en": "Row to the upper abdomen keeping the torso still."
+   },
+   {
+    "ar": "تحكم في النزول للإطالة الكاملة.",
+    "en": "Control the descent for a full stretch."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "رفع الصدر والجذع مع كل سحبة.",
+     "en": "Chest and torso rising with each pull."
+    }
+   }
+  ]
+ },
+ {
+  "id": "machine_row",
+  "slug": "machine-row",
+  "name": {
+   "ar": "ماكينة رو (Machine Row)",
+   "en": "Machine Row"
+  },
+  "movementPattern": "pull_horizontal",
+  "equipment": [
+   "machine_row"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.45
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.55
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rhomboids",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   75,
+   120
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط المقعد ليستقيم المقبض مع منتصف الصدر.",
+    "en": "Set the seat so handles meet mid-chest."
+   },
+   {
+    "ar": "اسحب بمرفقيك قرب الجسم واضغط لوحي الكتف.",
+    "en": "Row elbows close, squeeze shoulder blades."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "المقعد بعيد فيفقد السحب مسار الظهر.",
+     "en": "Seat too far, breaking the row path."
+    }
+   }
+  ]
+ },
+ {
+  "id": "face_pull",
+  "slug": "face-pull",
+  "name": {
+   "ar": "فيس بول (Face Pull)",
+   "en": "Face Pull"
+  },
+  "movementPattern": "pull_horizontal",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_posterior",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [
+   "rotator_cuff"
+  ],
+  "fiberAngles": [
+   145,
+   120
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط الكيبل فوق مستوى الوجه واستخدم حبلًا.",
+    "en": "Set the pulley above face height with a rope."
+   },
+   {
+    "ar": "اسحب نحو الجبين مع فصل المرفقين عاليًا.",
+    "en": "Pull toward the forehead, elbows high and wide."
+   },
+   {
+    "ar": "أنهِ الحركة بخارج دوران كامل للكتف.",
+    "en": "Finish with full shoulder external rotation."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "سحب منخفض كأنه row عادي.",
+     "en": "Pulling low like a regular row."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cable_pullover",
+  "slug": "cable-pullover",
+  "name": {
+   "ar": "كيبل بول أوفر (Cable Pullover)",
+   "en": "Cable Pullover"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.8
+   },
+   {
+    "muscleId": "triceps_brachii",
+    "subdivisionId": "tri_long_head",
+    "weight": 0.2
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   75,
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 2
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "lengthenedPartialsRecommended": true,
+  "instructions": [
+   {
+    "ar": "قف جانبًا الجهاز واثني الجذع للأمام قليلًا.",
+    "en": "Stand side-on, slight forward lean."
+   },
+   {
+    "ar": "بمرفق شبه ممدود انقل الذراع من فوق الرأس للأسفل بمسار دائري.",
+    "en": "With near-straight elbows sweep the arms from overhead down in an arc."
+   },
+   {
+    "ar": "ركّز على إطالة اللاتس عند البداية.",
+    "en": "Focus on the lat stretch at the top."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "ثني المرفق بكثرة يحوّلها لترايسبس.",
+     "en": "Bending elbows turns it into triceps work."
+    }
+   },
+   {
+    "text": {
+     "ar": "استخدام وزن يقطع مسار الإطالة.",
+     "en": "Load heavy enough to cut the stretch short."
+    }
+   }
+  ]
+ },
+ {
+  "id": "overhead_press",
+  "slug": "overhead-press",
+  "name": {
+   "ar": "أوفرهيد برس (Overhead Press)",
+   "en": "Overhead Press"
+  },
+  "movementPattern": "push_vertical",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_lateral",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.4
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis",
+   "erector_spinae",
+   "gluteus_maximus"
+  ],
+  "fiberAngles": [
+   90,
+   35
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 2
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "lumbar",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "أمسك البار عند الترقوة والمرفقان أمام قليلاً.",
+    "en": "Bar at collarbone, elbows slightly front."
+   },
+   {
+    "ar": "ادفع للأعلى مع إرجاع الرأس خلف البار.",
+    "en": "Press up, tucking the head back through the window."
+   },
+   {
+    "ar": "أنهِ البار فوق الرأس والمعصم مكدس.",
+    "en": "Finish overhead with the wrist stacked."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تقوس القطنية لدفع الوزن.",
+     "en": "Arching the lower back to press."
+    },
+    "wrongArrow": {
+     "from": [
+      0,
+      1,
+      -0.1
+     ],
+     "to": [
+      0,
+      1.05,
+      -0.25
+     ],
+     "color": "error"
+    },
+    "rightArrow": {
+     "from": [
+      0,
+      1,
+      -0.1
+     ],
+     "to": [
+      0,
+      1,
+      -0.12
+     ],
+     "color": "ok"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dumbbell_shoulder_press",
+  "slug": "dumbbell-shoulder-press",
+  "name": {
+   "ar": "دامبل شولدر برس (Dumbbell Shoulder Press)",
+   "en": "Dumbbell Shoulder Press"
+  },
+  "movementPattern": "push_vertical",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_lateral",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.35
+   }
+  ],
+  "stabilizers": [
+   "obliques"
+  ],
+  "fiberAngles": [
+   90,
+   35
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ابدأ بالدامبلز عند مستوى الأذن والمرفق ٤٥° للجذع.",
+    "en": "Start at ear level, elbows ~45° from the torso."
+   },
+   {
+    "ar": "ادفع للأعلى حتى شبه التلامس بدون قفل كامل مفاجئ.",
+    "en": "Press to near-lockout without slamming."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "إنهاء خلف الرأس بدلًا من فوقه.",
+     "en": "Finishing behind the head instead of over it."
+    }
+   }
+  ]
+ },
+ {
+  "id": "machine_shoulder_press",
+  "slug": "machine-shoulder-press",
+  "name": {
+   "ar": "ماشين شولدر برس (Machine Shoulder Press)",
+   "en": "Machine Shoulder Press"
+  },
+  "movementPattern": "push_vertical",
+  "equipment": [
+   "machine_shoulder_press"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_lateral",
+    "weight": 0.65
+   },
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.35
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   90,
+   35
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط المقعد حتى تكون المقابض عند مستوى الكتف.",
+    "en": "Set the seat so handles are at shoulder height."
+   },
+   {
+    "ar": "ادفع للأعلى بتحكم وارجع ببطء.",
+    "en": "Press up under control, return slowly."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "مقعد منخفض فيدفع البار أمامًا.",
+     "en": "Seat too low, pressing the path forward."
+    }
+   }
+  ]
+ },
+ {
+  "id": "lateral_raise",
+  "slug": "lateral-raise",
+  "name": {
+   "ar": "ليترال ريز (Lateral Raise)",
+   "en": "Lateral Raise"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_lateral",
+    "weight": 1
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "trapezius_upper",
+    "weight": 0.15
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ثبّن الجذع وارفع الدامبلز جانبًا حتى مستوى الكتف.",
+    "en": "Brace the torso, raise dumbbells laterally to shoulder height."
+   },
+   {
+    "ar": "ميلان خفيف للأمام وإبهام أعلى قليلًا لتقليل ضغط المرفق.",
+    "en": "Slight forward lean and a pinky-up hint reduces elbow stress."
+   },
+   {
+    "ar": "انزل ببطء ٢–٣ ثوانٍ.",
+    "en": "Lower slowly over 2–3 seconds."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "استخدام الزخم وترفيع الكتف (trap shrug).",
+     "en": "Using momentum and shrugging the traps."
+    }
+   },
+   {
+    "text": {
+     "ar": "الرفع لأعلى من مستوى الكتف بلا داعٍ.",
+     "en": "Raising well past shoulder height for no benefit."
+    }
+   }
+  ]
+ },
+ {
+  "id": "cable_lateral_raise",
+  "slug": "cable-lateral-raise",
+  "name": {
+   "ar": "كيبل ليترال ريز (Cable Lateral Raise)",
+   "en": "Cable Lateral Raise"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_lateral",
+    "weight": 1
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "قف جانبًا الجهاز وامسك المقبض المار من خلف الظهر.",
+    "en": "Stand side-on, handle passing behind the body."
+   },
+   {
+    "ar": "ارفع جانبًا مع توتر مستمر من الأرض حتى الكتف.",
+    "en": "Raise laterally with constant tension from bottom to shoulder."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "اقتراب الجسم من الجهاز فيفقد الجزء السفلي التوتر.",
+     "en": "Leaning into the machine, losing bottom tension."
+    }
+   }
+  ]
+ },
+ {
+  "id": "rear_delt_fly",
+  "slug": "rear-delt-fly",
+  "name": {
+   "ar": "رير ديلت فلاي (Rear Delt Fly)",
+   "en": "Rear Delt Fly"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "deltoid_posterior",
+    "weight": 0.8
+   },
+   {
+    "muscleId": "trapezius_mid_lower",
+    "weight": 0.2
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rhomboids",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "erector_spinae"
+  ],
+  "fiberAngles": [
+   145,
+   120
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "انحنِ للأمام بظهر مستقيم أو استند على صدر بنش مائل.",
+    "en": "Hinge over with a flat back or chest-supported on an incline bench."
+   },
+   {
+    "ar": "افتح الذراعين جانبًا حتى مستوى الظهر.",
+    "en": "Open the arms out to back level."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "وزن ثقيل مع تقوس الظهر.",
+     "en": "Heavy weight with a rounded back."
+    }
+   }
+  ]
+ },
+ {
+  "id": "squat",
+  "slug": "squat",
+  "name": {
+   "ar": "سكوات (Squat)",
+   "en": "Barbell Back Squat"
+  },
+  "movementPattern": "squat",
+  "equipment": [
+   "barbell",
+   "squat_rack"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "adductors",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis",
+   "obliques"
+  ],
+  "fiberAngles": [
+   90,
+   45
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   },
+   {
+    "joint": "lumbar",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 3,
+  "instructions": [
+   {
+    "ar": "ضع البار على الترابيزيا اضبط لوحي الكتف للأسفل.",
+    "en": "Bar on the traps, shoulders set down and back."
+   },
+   {
+    "ar": "انزل بالورك والركبة معًا وصدرك مرفوع حتى توازي الركبتان الأرض أو أعمق بلا فقد استقامة الظهر.",
+    "en": "Hinge hips and knees together, chest up, to parallel or deeper without losing a neutral spine."
+   },
+   {
+    "ar": "ادفع الأرض للأسفل وابدأ من الكعبين.",
+    "en": "Drive the floor away, starting from the heels."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "انهيار الركبات للداخل (valgus).",
+     "en": "Knees collapsing inward (valgus)."
+    }
+   },
+   {
+    "text": {
+     "ar": "تقوس أسفل الظهر في القاع (buttwink).",
+     "en": "Lumbar rounding at the bottom."
+    }
+   }
+  ]
+ },
+ {
+  "id": "leg_press",
+  "slug": "leg-press",
+  "name": {
+   "ar": "ليج برس (Leg Press)",
+   "en": "Leg Press"
+  },
+  "movementPattern": "squat",
+  "equipment": [
+   "machine_leg_press"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.25
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   90,
+   45
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   },
+   {
+    "joint": "lumbar",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط قدميك أعرض من الكتف على اللوحة.",
+    "en": "Place feet shoulder-width-plus on the platform."
+   },
+   {
+    "ar": "انزل حتى ~٩٠° إبقاء أسفل الظهر ملاصقًا للمقعد.",
+    "en": "Lower to ~90° keeping the lower back glued to the pad."
+   },
+   {
+    "ar": "ادفع بدون قفل كامل مفاجئ للركبة.",
+    "en": "Press without snapping the knees into lockout."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "نزول عميق يرفع الحوض وفقدان التلامس.",
+     "en": "Descending so deep the pelvis lifts off the pad."
+    }
+   }
+  ]
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "slug": "bulgarian-split-squat",
+  "name": {
+   "ar": "بلغارين سبليت سكوات (Bulgarian Split Squat)",
+   "en": "Bulgarian Split Squat"
+  },
+  "movementPattern": "squat",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "gluteus_medius",
+   "obliques"
+  ],
+  "fiberAngles": [
+   90,
+   45
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "ضع القدم الخلفية على البنش والجذع عمودي.",
+    "en": "Rear foot on the bench, torso tall."
+   },
+   {
+    "ar": "انزل بالركبة الأمامية حتى ~٩٠° والركبة تتبع الإصبع.",
+    "en": "Drop the front knee to ~90°, tracking over the toe."
+   },
+   {
+    "ar": "ادفع من قدم المقدمة للوقوف.",
+    "en": "Drive through the front foot to stand."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "خطوة أمامية قصيرة تضغط على الركبة.",
+     "en": "Stance too short, overloading the knee."
+    }
+   }
+  ]
+ },
+ {
+  "id": "romanian_deadlift",
+  "slug": "romanian-deadlift",
+  "name": {
+   "ar": "رومانيان ديدليفت (Romanian Deadlift)",
+   "en": "Romanian Deadlift"
+  },
+  "movementPattern": "hinge",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.55
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.45
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.4
+   },
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "forearm_flexors",
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   30,
+   45
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 3
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "lengthenedPartialsRecommended": true,
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "انحنِ من الورك مع ثني خفيف ثابت في الركبة.",
+    "en": "Hip-hinge grip, knees softly fixed."
+   },
+   {
+    "ar": "ادفع الورك للخلف والبار يلصق الفخذ حتى شد الخلفية (لا شرط للوصول للأرض).",
+    "en": "Push hips back, bar grazing the thighs, until the hamstrings peak (floor not required)."
+   },
+   {
+    "ar": "اعدد للوقوف بعصر الألوية.",
+    "en": "Return to standing by squeezing the glutes."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "ثني الظهر بدل دفع الورك.",
+     "en": "Rounding the spine instead of hinging the hips."
+    }
+   },
+   {
+    "text": {
+     "ar": "النزول أكثر من قدرة الإطالة للفخذ.",
+     "en": "Going past the hamstrings' usable stretch."
+    }
+   }
+  ]
+ },
+ {
+  "id": "hip_thrust",
+  "slug": "hip-thrust",
+  "name": {
+   "ar": "هيب ثرست (Hip Thrust)",
+   "en": "Barbell Hip Thrust"
+  },
+  "movementPattern": "hinge",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.8
+   },
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.2
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "weight": 0.2
+   },
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   45,
+   30
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "knee",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "أسند ظهرك على البنش والبار عبر الحوض.",
+    "en": "Upper back on the bench, bar across the hips."
+   },
+   {
+    "ar": "ادفع الحوض للأعلى حتى خط مستقيم من الركبة للكتف.",
+    "en": "Drive the hips up to a straight line knee-to-shoulder."
+   },
+   {
+    "ar": "اعصر الألوية ثانية كاملة في القمة بدون فرط تقوس.",
+    "en": "Squeeze glutes for a full second at the top without hyperextending."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "دفع من أسفل الظهر بدل الألوية.",
+     "en": "Extending through the lower back instead of the glutes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "leg_curl",
+  "slug": "leg-curl",
+  "name": {
+   "ar": "ليج كيرل (Seated Leg Curl)",
+   "en": "Seated Leg Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "machine_leg_curl"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.9
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "gastrocnemius",
+    "weight": 0.15
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   30
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 1
+   }
+  ],
+  "lengthenedPartialsRecommended": true,
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط الإسفين تحت أسفل الظهر والثني الكامل.",
+    "en": "Set the pad under the lower back; full stretch first."
+   },
+   {
+    "ar": "اثنِ الركبة لأقصى تحكم ثم ارجع ببطء.",
+    "en": "Curl to a controlled peak, return slowly."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "قصر المدى عند البداية.",
+     "en": "Skipping the stretched position."
+    }
+   }
+  ]
+ },
+ {
+  "id": "nordic_curl",
+  "slug": "nordic-curl",
+  "name": {
+   "ar": "نورديك كيرل (Nordic Curl)",
+   "en": "Nordic Hamstring Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "hamstrings",
+    "subdivisionId": "hams_biceps_long",
+    "weight": 0.7
+   },
+   {
+    "muscleId": "hamstrings",
+    "subdivisionId": "hams_semimembranosus",
+    "weight": 0.3
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   30,
+   30
+  ],
+  "resistanceProfile": "descending",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   }
+  ],
+  "lengthenedPartialsRecommended": true,
+  "evidenceBadge": "MODERATE",
+  "difficulty": 3,
+  "instructions": [
+   {
+    "ar": "اثبت كعبيك وثبّن الحوض.",
+    "en": "Anchor the heels, keep the pelvis neutral."
+   },
+   {
+    "ar": "قاوم النزول للأمام بأبطأ سرعة ممكنة.",
+    "en": "Resist the fall forward as slowly as possible."
+   },
+   {
+    "ar": "استخدم يديك للعودة في البداية.",
+    "en": "Push up with the hands early on."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "نزول سريع بدون تحكم (eccentric loss).",
+     "en": "Dropping fast without eccentric control."
+    }
+   }
+  ]
+ },
+ {
+  "id": "leg_extension",
+  "slug": "leg-extension",
+  "name": {
+   "ar": "ليج إكستينشن (Leg Extension)",
+   "en": "Leg Extension"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "machine_leg_extension"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "subdivisionId": "quad_vastus_medialis",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "quadriceps",
+    "subdivisionId": "quad_vastus_lateralis",
+    "weight": 0.5
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [],
+  "fiberAngles": [
+   90,
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "LOW",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اضبط الإسفين فوق الكاحل والمقعد بحيث تدور الركبة بحرية.",
+    "en": "Pad above the ankle; knee pivot aligned with the machine."
+   },
+   {
+    "ar": "ارفع لأعلى بتحكم بدون قفل كامل مؤلم.",
+    "en": "Raise under control without a painful hard lockout."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "الضغط في آخر ٤٥° مع وزن ثقيل (إجهاد الرضفة).",
+     "en": "Grinding the terminal 45° with heavy load (patellofemoral stress)."
+    }
+   },
+   {
+    "text": {
+     "ar": "رفع سريع بدون مرحلة سلبية.",
+     "en": "Fast reps with no eccentric."
+    }
+   }
+  ]
+ },
+ {
+  "id": "walking_lunge",
+  "slug": "walking-lunge",
+  "name": {
+   "ar": "وانكينج لنج (Walking Lunge)",
+   "en": "Walking Lunge"
+  },
+  "movementPattern": "squat",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "quadriceps",
+    "weight": 0.45
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.45
+   },
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.1
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "gluteus_medius",
+    "weight": 0.25
+   }
+  ],
+  "stabilizers": [
+   "obliques"
+  ],
+  "fiberAngles": [
+   90,
+   45,
+   30
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "اخطُ خطوة طويلة وانزل بالركبة الخلفية قرب الأرض.",
+    "en": "Step long and drop the rear knee near the floor."
+   },
+   {
+    "ar": "ادفع من الأمام واخطُ للخطوة التالية.",
+    "en": "Drive up and step into the next lunge."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "خطوات قصيرة تثبّل الحمل على الركبة الأمامية.",
+     "en": "Short steps loading the front knee."
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip",
+  "slug": "dip",
+  "name": {
+   "ar": "ديبس (Dip)",
+   "en": "Chest Dip"
+  },
+  "movementPattern": "push_vertical",
+  "equipment": [
+   "dip_bars",
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "pectoralis_major",
+    "subdivisionId": "pec_sternal",
+    "weight": 0.55
+   },
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.45
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "deltoid_anterior",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "rotator_cuff"
+  ],
+  "fiberAngles": [
+   25,
+   90
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "shoulder_anterior",
+    "score": 2
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "ادعم نفسك واثني مرفقيك قليلًا للأمام لاستهداف الصدر.",
+    "en": "Support yourself, lean slightly forward to bias the chest."
+   },
+   {
+    "ar": "انزل حتى الكتف تحت المرفق تقريبًا.",
+    "en": "Lower until the upper arm is near parallel."
+   },
+   {
+    "ar": "ادفع للأعلى مع قفل خفيف.",
+    "en": "Press up with a soft lockout."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "نزول عميق يرهق الأمامية من الكتف.",
+     "en": "Depth past comfort overstressing the front delt."
+    }
+   }
+  ]
+ },
+ {
+  "id": "triceps_pushdown",
+  "slug": "triceps-pushdown",
+  "name": {
+   "ar": "ترايسبس بوش داون (Triceps Pushdown)",
+   "en": "Triceps Pushdown"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "weight": 0.9
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ثبّت المرفقين عند الجانبين.",
+    "en": "Pin the elbows at the sides."
+   },
+   {
+    "ar": "ادمد الساعد بالكامل واعصر الترايسبس.",
+    "en": "Extend fully and squeeze the triceps."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تحريك المرفق للأمام والخلف.",
+     "en": "Elbows drifting from the sides."
+    }
+   }
+  ]
+ },
+ {
+  "id": "overhead_triceps_ext",
+  "slug": "overhead-triceps-extension",
+  "name": {
+   "ar": "إكستنشن ترايسبس فوق الرأس (Overhead Triceps Extension)",
+   "en": "Overhead Triceps Extension"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "ez_bar",
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "triceps_brachii",
+    "subdivisionId": "tri_long_head",
+    "weight": 1
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "lengthenedPartialsRecommended": true,
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ارفع الذراع فوق الرأس والمرفق قريب من الأذن.",
+    "en": "Overhead, elbow near the ear."
+   },
+   {
+    "ar": "أنزل خلف الرأس بشد في الإطالة ثم امدد.",
+    "en": "Lower behind the head for the stretch, then extend."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تبعيد المرفقين عن بعضهما.",
+     "en": "Elbows flaring apart."
+    }
+   }
+  ]
+ },
+ {
+  "id": "biceps_curl",
+  "slug": "biceps-curl",
+  "name": {
+   "ar": "بايسبس كيرل (Dumbbell Biceps Curl)",
+   "en": "Dumbbell Biceps Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.8
+   },
+   {
+    "muscleId": "forearm_flexors",
+    "weight": 0.2
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "brachialis",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   85,
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ثبّت المرفق عند الجانب وبدون تأرجح.",
+    "en": "Elbows pinned, no swinging."
+   },
+   {
+    "ar": "ارفع لأعلى مع دوران كامل للرسغ في القمة.",
+    "en": "Curl up with full wrist supination at the top."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تأرجح الجذع لنقل الوزن (cheat curl).",
+     "en": "Torso swing turning it into a cheat curl."
+    }
+   }
+  ]
+ },
+ {
+  "id": "ez_bar_curl",
+  "slug": "ez-bar-curl",
+  "name": {
+   "ar": "إي زد بار كيرل (EZ-Bar Curl)",
+   "en": "EZ-Bar Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "ez_bar"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.85
+   },
+   {
+    "muscleId": "brachialis",
+    "weight": 0.15
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "forearm_flexors",
+    "weight": 0.25
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   85,
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "استخدم قبضة EZ المائلة لراحة الرسغ.",
+    "en": "Use the angled EZ grip for wrist comfort."
+   },
+   {
+    "ar": "ارفع كامل مع سلبية ٢–٣ ثوانٍ.",
+    "en": "Full curl with a 2–3s eccentric."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "قبضة مستقيمة ثقيلة تضغط الرسغ.",
+     "en": "Heavy straight-bar grip straining the wrist."
+    }
+   }
+  ]
+ },
+ {
+  "id": "hammer_curl",
+  "slug": "hammer-curl",
+  "name": {
+   "ar": "هامر كيرل (Hammer Curl)",
+   "en": "Hammer Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "brachialis",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "biceps_brachii",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "forearm_extensors",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   90,
+   85
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "قبضة محايدة (إبهام للأعلى) طوال الحركة.",
+    "en": "Neutral grip (thumb up) throughout."
+   },
+   {
+    "ar": "ارفع مع ضغط العضدية لا البايسبس فقط.",
+    "en": "Curl focusing on the brachialis, not just the biceps."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "دوران الرسغ أثناء الرفع.",
+     "en": "Rotating the wrist mid-rep."
+    }
+   }
+  ]
+ },
+ {
+  "id": "reverse_curl",
+  "slug": "reverse-curl",
+  "name": {
+   "ar": "ريفيرس كيرل (Reverse Curl)",
+   "en": "Reverse Curl"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "ez_bar"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "forearm_extensors",
+    "weight": 0.8
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "brachialis",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 2
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "قبضة مقلوبة (overhand) ضيقة وثبّت الرسغ.",
+    "en": "Narrow overhand grip, wrist stiff."
+   },
+   {
+    "ar": "ارفع بدون أي حركة في الرسغ.",
+    "en": "Curl without any wrist movement."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "ثني الرسغ وفقدان الثبات.",
+     "en": "Bending the wrist and losing stiffness."
+    }
+   }
+  ]
+ },
+ {
+  "id": "calf_raise_stand",
+  "slug": "calf-raise-stand",
+  "name": {
+   "ar": "كالف ريز واقف (Standing Calf Raise)",
+   "en": "Standing Calf Raise"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "machine_calf",
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "gastrocnemius",
+    "weight": 0.75
+   },
+   {
+    "muscleId": "soleus",
+    "weight": 0.25
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   80,
+   85
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "HIGH",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "ابدأ من الإطالة الكاملة مع ثني الركبة قليلًا (توأمية).",
+    "en": "Full stretch at the bottom with a slight knee bend (gastroc)."
+   },
+   {
+    "ar": "ارفع لأعلى ١ ثانية ثم نزول بطيء.",
+    "en": "Rise for a 1s squeeze, then a slow lower."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "ارتداد قفز بدون مدى كامل.",
+     "en": "Bouncing without full range."
+    }
+   }
+  ]
+ },
+ {
+  "id": "seated_calf_raise",
+  "slug": "seated-calf-raise",
+  "name": {
+   "ar": "كالف ريز جالس (Seated Calf Raise)",
+   "en": "Seated Calf Raise"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "machine_calf"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "soleus",
+    "weight": 0.9
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [],
+  "fiberAngles": [
+   85
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "الركبة ٩٠° لعزل النعلية (توأمية مسترخية).",
+    "en": "Knee at 90° to isolate the soleus (gastroc slackened)."
+   },
+   {
+    "ar": "ارفع متكرر بتحكم.",
+    "en": "Repeated controlled rises."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "مد الركبة فيرجع الحمل للتوأمية.",
+     "en": "Straightening the knee, shifting work to gastroc."
+    }
+   }
+  ]
+ },
+ {
+  "id": "plank",
+  "slug": "plank",
+  "name": {
+   "ar": "بلانك (Plank)",
+   "en": "Plank"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "rect_abdominis",
+    "weight": 0.4
+   },
+   {
+    "muscleId": "obliques",
+    "weight": 0.3
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "transversus_abdominis",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "gluteus_maximus",
+   "deltoid_anterior"
+  ],
+  "fiberAngles": [
+   90,
+   45
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "shoulder_anterior",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "رقبة-ظهر-حوض خط مستقيم مع شد البطن.",
+    "en": "Straight line from head to heels with the abs braced."
+   },
+   {
+    "ar": "نفس منتظم بدون حبس.",
+    "en": "Breathe steadily, never hold your breath."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "هبوط الحوض وتقوس الظهر.",
+     "en": "Sagging hips and arched back."
+    }
+   }
+  ]
+ },
+ {
+  "id": "hanging_leg_raise",
+  "slug": "hanging-leg-raise",
+  "name": {
+   "ar": "هانجينج ليج ريز (Hanging Leg Raise)",
+   "en": "Hanging Leg Raise"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "pullup_bar",
+   "bodyweight"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "rect_abdominis",
+    "subdivisionId": "abs_lower",
+    "weight": 0.7
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "obliques",
+    "weight": 0.2
+   },
+   {
+    "muscleId": "forearm_flexors",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "latissimus_dorsi"
+  ],
+  "fiberAngles": [
+   90
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 2,
+  "instructions": [
+   {
+    "ar": "علق والذراعان ممدودان وارفع الرجلين مع ميلان بسيط للحوض للأعلى.",
+    "en": "Hang, raise the legs with a slight posterior pelvic tilt."
+   },
+   {
+    "ar": "انزل ببطء بدون تأرجح.",
+    "en": "Lower slowly without swinging."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "تأرجح الجسم لتوليد الزخم.",
+     "en": "Swinging the body for momentum."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pallof_press",
+  "slug": "pallof-press",
+  "name": {
+   "ar": "بالوف برس (Pallof Press)",
+   "en": "Pallof Press"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "cable"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "obliques",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "transversus_abdominis",
+    "weight": 0.4
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rect_abdominis",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "gluteus_medius"
+  ],
+  "fiberAngles": [
+   45,
+   0
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "elbow_lateral",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "قف جانبًا الجهاز وادفع الكيبل أمام صدرك.",
+    "en": "Stand side-on, press the cable straight out."
+   },
+   {
+    "ar": "قاوم اللف — الحركة ضد الدوران وليس فيه.",
+    "en": "Resist rotation — the work is anti-rotation."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "السماح للسحب أن يقربك من الجهاز.",
+     "en": "Letting the cable pull you toward the machine."
+    }
+   }
+  ]
+ },
+ {
+  "id": "farmers_carry",
+  "slug": "farmers-carry",
+  "name": {
+   "ar": "فارمرز كاري (Farmer's Carry)",
+   "en": "Farmer's Carry"
+  },
+  "movementPattern": "carry",
+  "equipment": [
+   "dumbbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "forearm_flexors",
+    "weight": 0.5
+   },
+   {
+    "muscleId": "trapezius_upper",
+    "weight": 0.25
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "rect_abdominis",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "obliques",
+    "weight": 0.3
+   },
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.3
+   }
+  ],
+  "stabilizers": [
+   "gluteus_medius"
+  ],
+  "fiberAngles": [
+   90,
+   60
+  ],
+  "resistanceProfile": "flat",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 1
+   },
+   {
+    "joint": "wrist",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "MODERATE",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "أمسك الأثقل الذي تثبت عليه وامشِ بخطوات قصيرة ثابتة.",
+    "en": "Grab the heaviest you can hold and walk with short steady steps."
+   },
+   {
+    "ar": "اجسم عمودي ولا تنحني للجانبين.",
+    "en": "Stay tall; no lateral lean."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "خطوات متذبذبة وفقدان الشد.",
+     "en": "Sloshing steps losing tension."
+    }
+   }
+  ]
+ },
+ {
+  "id": "good_morning",
+  "slug": "good-morning",
+  "name": {
+   "ar": "جود مورنينج (Good Morning)",
+   "en": "Good Morning"
+  },
+  "movementPattern": "hinge",
+  "equipment": [
+   "barbell"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "erector_spinae",
+    "weight": 0.6
+   },
+   {
+    "muscleId": "gluteus_maximus",
+    "weight": 0.25
+   },
+   {
+    "muscleId": "hamstrings",
+    "weight": 0.15
+   }
+  ],
+  "secondaryMuscles": [
+   {
+    "muscleId": "latissimus_dorsi",
+    "weight": 0.2
+   }
+  ],
+  "stabilizers": [
+   "rect_abdominis"
+  ],
+  "fiberAngles": [
+   90,
+   45,
+   30
+  ],
+  "resistanceProfile": "ascending",
+  "jointStress": [
+   {
+    "joint": "lumbar",
+    "score": 3
+   }
+  ],
+  "evidenceBadge": "LOW",
+  "difficulty": 3,
+  "instructions": [
+   {
+    "ar": "بار على الترابيزيا وركبة ثابتة انحنِ من الورك.",
+    "en": "Bar on traps, soft knees, hinge at the hips."
+   },
+   {
+    "ar": "اصعد بالعصر النصفي للظهر والألوية معًا.",
+    "en": "Stand up squeezing glutes and mid-back together."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "وزن ثقيل مع انحناء قطني.",
+     "en": "Heavy load with a flexed lumbar spine."
+    }
+   }
+  ]
+ },
+ {
+  "id": "adductor_machine",
+  "slug": "adductor-machine",
+  "name": {
+   "ar": "أداكتور ماكينة (Adductor Machine)",
+   "en": "Adductor Machine"
+  },
+  "movementPattern": "isolation",
+  "equipment": [
+   "machine_adductor"
+  ],
+  "primaryMuscles": [
+   {
+    "muscleId": "adductors",
+    "weight": 1
+   }
+  ],
+  "secondaryMuscles": [],
+  "stabilizers": [],
+  "fiberAngles": [
+   60
+  ],
+  "resistanceProfile": "bell",
+  "jointStress": [
+   {
+    "joint": "knee",
+    "score": 1
+   }
+  ],
+  "evidenceBadge": "LOW",
+  "difficulty": 1,
+  "instructions": [
+   {
+    "ar": "اجمع الفخذين ببطء مع مدى كامل.",
+    "en": "Squeeze the legs together slowly through full range."
+   },
+   {
+    "ar": "ارجع ببطء للفتح الكامل.",
+    "en": "Return slowly to the full open position."
+   }
+  ],
+  "commonMistakes": [
+   {
+    "text": {
+     "ar": "مدى قصير سريع.",
+     "en": "Fast, short-range reps."
+    }
+   }
+  ]
+ }
+]

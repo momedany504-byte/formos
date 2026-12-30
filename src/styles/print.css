@@ -1,0 +1,84 @@
+/*
+ * FORMOS briefs — @media print CSS ONLY. pdfmake/jsPDF text engines are BANNED
+ * (Arabic glyph-joining/RTL breakage). The browser print pipeline keeps shaping,
+ * bidi, and font embedding intact. Zero watermarks on the user's data.
+ */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  /* Hide app chrome; show only the brief. */
+  .no-print,
+  nav,
+  .navbar,
+  .fab {
+    display: none !important;
+  }
+
+  .print-brief {
+    display: block !important;
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  .print-brief * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+
+  /* Correct RTL for Arabic briefs; LTR for English. */
+  .print-brief[dir='rtl'] {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', 'Inter', sans-serif;
+  }
+  .print-brief[dir='ltr'] {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Inter', 'Cairo', sans-serif;
+  }
+
+  /* Fonts must embed: avoid -webkit-print-color-adjust tricks that strip them. */
+  .print-brief {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Clean page breaks: each day/section starts fresh when it must. */
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    border: 1px solid #999;
+    padding: 4px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* No watermarks, ever. */
+  .print-brief::after,
+  .print-brief::before {
+    content: none !important;
+    display: none !important;
+  }
+}

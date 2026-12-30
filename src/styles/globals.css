@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
+@import '@fontsource/cairo/800.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+/*
+ * FORMOS design system — "Precision Lab".
+ * Palette tokens are mirrored in src/styles/tokens.ts (single source of truth for
+ * both Tailwind and Three.js materials). Exact hex values — no exceptions.
+ */
+@theme {
+  --color-bg-oled: #0a0d10;
+  --color-surface: #141920;
+  --color-border: #222b35;
+  --color-ok: #22c55e;
+  --color-data: #06b6d4;
+  --color-error: #ef4444;
+  --color-warn: #f59e0b;
+  --color-text: #e6edf3;
+  --color-muted: #8b98a5;
+  --font-sans: 'Inter', 'Cairo', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --bg-oled: #0a0d10;
+  --surface: #141920;
+  --border: #222b35;
+  --accent-ok: #22c55e;
+  --accent-data: #06b6d4;
+  --accent-error: #ef4444;
+  --accent-warn: #f59e0b;
+}
+
+html {
+  background: var(--bg-oled);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+html[dir='rtl'] body {
+  font-family: var(--font-arabic);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-oled);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All numerals: tabular. Applied via utility class + default for metric elements. */
+.num,
+.metric,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Inter', var(--font-arabic);
+}
+
+/* Arabic strings run 2–3× longer: every card/table cell wraps or truncates (§10). */
+.card,
+.cell-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+/* Logical properties only — physical left/right is banned (§3.2). */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  background: color-mix(in srgb, var(--surface) 80%, black);
+}
+.chip-ok { color: var(--accent-ok); border-color: color-mix(in srgb, var(--accent-ok) 40%, var(--border)); }
+.chip-data { color: var(--accent-data); border-color: color-mix(in srgb, var(--accent-data) 40%, var(--border)); }
+.chip-error { color: var(--accent-error); border-color: color-mix(in srgb, var(--accent-error) 40%, var(--border)); }
+.chip-warn { color: var(--accent-warn); border-color: color-mix(in srgb, var(--accent-warn) 40%, var(--border)); }
+
+button,
+.btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--color-text);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms;
+}
+button:hover,
+.btn:hover {
+  border-color: var(--accent-data);
+}
+.btn-primary {
+  background: color-mix(in srgb, var(--accent-data) 18%, var(--surface));
+  border-color: var(--accent-data);
+}
+.btn-danger {
+  border-color: var(--accent-error);
+  color: var(--accent-error);
+}
+
+input,
+select {
+  background: var(--bg-oled);
+  border: 1px solid var(--border);
+  color: var(--color-text);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+input:focus,
+select:focus {
+  outline: 1px solid var(--accent-data);
+}
+
+/* Mirrored icons flip via dir-aware rendering (§3.2). */
+[dir='rtl'] .mirror {
+  transform: scaleX(-1);
+}
+
+/* prefers-reduced-motion: disable arrow flow & auto-rotate (§10). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 320px floor (§10): no horizontal overflow anywhere. */
+@media (max-width: 360px) {
+  body {
+    font-size: 14px;
+  }
+}

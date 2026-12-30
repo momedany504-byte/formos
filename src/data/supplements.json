@@ -1,0 +1,86 @@
+[
+  {
+    "id": "creatine_monohydrate",
+    "name": { "ar": "كرياتين مونوهيدرات", "en": "Creatine Monohydrate" },
+    "evidence": "HIGH",
+    "summary": { "ar": "أكثر المكملات دراسة: +أداء في الجهد القصير، +~٠٫٥–١ كجم ماء داخل الخلوي. ٣–٥ جم يوميًا أي وقت، بلا تحميل إلزامي.", "en": "The most-studied supplement: improved short-effort performance, ~0.5–1 kg intracellular water. 3–5 g/day any time; loading is optional." },
+    "costTier": 1
+  },
+  {
+    "id": "whey",
+    "name": { "ar": "واي بروتين", "en": "Whey Protein" },
+    "evidence": "HIGH",
+    "summary": { "ar": "مصدر بروتين مريح عند صعوبة تحقيق ١٫٦–٢٫٢ جم/كجم من الأكل. ليس سحريًا — الأكل أولًا.", "en": "A convenient protein source when hitting 1.6–2.2 g/kg from food is hard. Not magic — food first." },
+    "costTier": 3
+  },
+  {
+    "id": "caffeine",
+    "name": { "ar": "كافيين", "en": "Caffeine" },
+    "evidence": "HIGH",
+    "summary": { "ar": "٣–٦ مجم/كجم قبل ٣٠–٦٠ دقيقة: أداء وتحسس أقل للجهد. تجنب الجرعات المتأخرة عن النوم.", "en": "3–6 mg/kg 30–60 min pre-session: performance up, RPE down. Avoid late doses near sleep." },
+    "costTier": 1
+  },
+  {
+    "id": "beta_alanine",
+    "name": { "ar": "بيتا ألانين", "en": "Beta-Alanine" },
+    "evidence": "MODERATE",
+    "summary": { "ar": "قد يحسّن أداء الجهد ٦٠–٢٤٠ ثانية عبرتأخير تراكم . الوخز عابر غير ضار. اختياري.", "en": "May buffer H+ for 60–240s efforts. Harmless transient tingling. Optional." },
+    "costTier": 2
+  },
+  {
+    "id": "citrulline",
+    "name": { "ar": "سيترولين", "en": "Citrulline Malate" },
+    "evidence": "MODERATE",
+    "summary": { "ar": "٦–٨ جم قبل التمرين: مضخة/أداء محتمل بسيط. أدلة متوسطة.", "en": "6–8 g pre-workout: possible modest pump/performance. Moderate evidence." },
+    "costTier": 2
+  },
+  {
+    "id": "omega3",
+    "name": { "ar": "أوميجا ٣ (EPA/DHA)", "en": "Omega-3 (EPA/DHA)" },
+    "evidence": "MODERATE",
+    "summary": { "ar": "صحة عامة + قد يدعم التعافي. ٢–٣ جم EPA+DHA يوميًا عند قلة السمك.", "en": "General health; may support recovery. 2–3 g EPA+DHA/day if fish is rare." },
+    "costTier": 2
+  },
+  {
+    "id": "vitamin_d",
+    "name": { "ar": "فيتامين د", "en": "Vitamin D3" },
+    "evidence": "MODERATE",
+    "summary": { "ar": "الأرجح نقص شائع في منطقتنا. افحص المستويات؛ المكمل عند النقص فقط.", "en": "Deficiency is likely common regionally. Test levels; supplement only if low." },
+    "costTier": 1
+  },
+  {
+    "id": "magnesium",
+    "name": { "ar": "ماغنسيوم", "en": "Magnesium" },
+    "evidence": "LOW",
+    "summary": { "ar": "قد يحسّن النوم عند نقصه. ليس منومًا. اختياري.", "en": "May improve sleep if deficient. Not a sedative. Optional." },
+    "costTier": 1
+  },
+  {
+    "id": "zinc",
+    "name": { "ar": "زنك", "en": "Zinc" },
+    "evidence": "LOW",
+    "summary": { "ar": "مفيد فقط عند النقص أو مع قلة اللحوم. لا تفرط — ينافس النحاس.", "en": "Useful only if deficient or with low meat intake. Do not overdo — competes with copper." },
+    "costTier": 1
+  },
+  {
+    "id": "fish_oil_cod",
+    "name": { "ar": "زيت كبد الحوت", "en": "Cod Liver Oil" },
+    "evidence": "LOW",
+    "summary": { "ar": "مصدر A+D+أوميجا معًا — احذر تراكم A مع مكملات أخرى.", "en": "Source of A+D+omega together — watch vitamin A accumulation with other supplements." },
+    "costTier": 2
+  },
+  {
+    "id": "bcAA",
+    "name": { "ar": "BCAA", "en": "BCAAs" },
+    "evidence": "LOW",
+    "summary": { "ar": "غير ضروري إذا كان البروتين اليومي كافيًا. الفلوس الأفضل تروح لأكل/واي.", "en": "Unnecessary when daily protein is adequate. Better spent on food or whey." },
+    "costTier": 2
+  },
+  {
+    "id": "glutamine",
+    "name": { "ar": "جلوتامين", "en": "Glutamine" },
+    "evidence": "LOW",
+    "summary": { "ar": "لا فائدة مثبتة للرياضيين الأصحاء. تجاوز.", "en": "No proven benefit for healthy athletes. Skip." },
+    "costTier": 2
+  }
+]

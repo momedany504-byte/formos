@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0A0D10"/>
+  <rect x="16" y="16" width="480" height="480" rx="84" fill="none" stroke="#06B6D4" stroke-width="12"/>
+  <!-- dumbbell mark -->
+  <g fill="#22C55E">
+    <rect x="96" y="216" width="48" height="80" rx="10"/>
+    <rect x="368" y="216" width="48" height="80" rx="10"/>
+    <rect x="144" y="236" width="32" height="40" rx="8"/>
+    <rect x="336" y="236" width="32" height="40" rx="8"/>
+    <rect x="176" y="248" width="160" height="16" rx="8" fill="#E6EDF3"/>
+  </g>
+  <text x="256" y="400" font-family="Inter, sans-serif" font-size="64" font-weight="800" fill="#06B6D4" text-anchor="middle">FORMOS</text>
+</svg>

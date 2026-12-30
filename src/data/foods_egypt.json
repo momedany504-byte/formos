@@ -1,0 +1,863 @@
+[
+ {
+  "id": "ful_medames",
+  "name": {
+   "ar": " ful (فول مدمس)",
+   "en": "Ful Medames (braised fava beans)"
+  },
+  "per100g": {
+   "kcal": 110,
+   "proteinG": 7.5,
+   "carbsG": 17,
+   "fatG": 2,
+   "fiberG": 5
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "taameya",
+  "name": {
+   "ar": "طعمية (فلافل فاصوليا)",
+   "en": "Taameya (fava-bean falafel)"
+  },
+  "per100g": {
+   "kcal": 250,
+   "proteinG": 11,
+   "carbsG": 20,
+   "fatG": 13,
+   "fiberG": 6
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "koshary",
+  "name": {
+   "ar": "كشري",
+   "en": "Koshary"
+  },
+  "per100g": {
+   "kcal": 160,
+   "proteinG": 6,
+   "carbsG": 28,
+   "fatG": 3,
+   "fiberG": 4
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "baladi_bread",
+  "name": {
+   "ar": "عيش بلدي",
+   "en": "Baladi (whole-wheat flatbread)"
+  },
+  "per100g": {
+   "kcal": 250,
+   "proteinG": 8,
+   "carbsG": 50,
+   "fatG": 1.5,
+   "fiberG": 4
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "eggs_whole",
+  "name": {
+   "ar": "بيض بلدي/أبيض",
+   "en": "Whole Eggs"
+  },
+  "per100g": {
+   "kcal": 143,
+   "proteinG": 13,
+   "carbsG": 0.7,
+   "fatG": 9.5,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "egg_whites",
+  "name": {
+   "ar": "بياض بيض",
+   "en": "Egg Whites"
+  },
+  "per100g": {
+   "kcal": 52,
+   "proteinG": 11,
+   "carbsG": 0.7,
+   "fatG": 0.2,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "chicken_breast_frozen",
+  "name": {
+   "ar": "صدور فراخ متجمدة",
+   "en": "Frozen Chicken Breast"
+  },
+  "per100g": {
+   "kcal": 165,
+   "proteinG": 31,
+   "carbsG": 0,
+   "fatG": 3.6,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "chicken_thigh",
+  "name": {
+   "ar": "وروك فراخ",
+   "en": "Chicken Thigh (boneless)"
+  },
+  "per100g": {
+   "kcal": 209,
+   "proteinG": 26,
+   "carbsG": 0,
+   "fatG": 11,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "canned_tuna",
+  "name": {
+   "ar": "تونة معلبة",
+   "en": "Canned Tuna (in water)"
+  },
+  "per100g": {
+   "kcal": 116,
+   "proteinG": 26,
+   "carbsG": 0,
+   "fatG": 1,
+   "fiberG": 0
+  },
+  "budgetTier": 3,
+  "source": "usda"
+ },
+ {
+  "id": "sardines_canned",
+  "name": {
+   "ar": "سردين معلب",
+   "en": "Canned Sardines"
+  },
+  "per100g": {
+   "kcal": 208,
+   "proteinG": 25,
+   "carbsG": 0,
+   "fatG": 11,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "milk_full",
+  "name": {
+   "ar": "لبن مكرر كامل الدسم",
+   "en": "Full-fat Milk"
+  },
+  "per100g": {
+   "kcal": 61,
+   "proteinG": 3.2,
+   "carbsG": 4.8,
+   "fatG": 3.3,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "roebie",
+  "name": {
+   "ar": "روبى (زبادي) كامل الدسم",
+   "en": "Roebie (full-fat yogurt)"
+  },
+  "per100g": {
+   "kcal": 61,
+   "proteinG": 3.5,
+   "carbsG": 4.7,
+   "fatG": 3.3,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "roebie_lowfat",
+  "name": {
+   "ar": "روبى لايت",
+   "en": "Low-fat Yogurt"
+  },
+  "per100g": {
+   "kcal": 45,
+   "proteinG": 4,
+   "carbsG": 6,
+   "fatG": 0.4,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "rice_white",
+  "name": {
+   "ar": "أرز أبيض",
+   "en": "White Rice (cooked)"
+  },
+  "per100g": {
+   "kcal": 130,
+   "proteinG": 2.7,
+   "carbsG": 28,
+   "fatG": 0.3,
+   "fiberG": 0.4
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "rice_brown",
+  "name": {
+   "ar": "أرز بني",
+   "en": "Brown Rice (cooked)"
+  },
+  "per100g": {
+   "kcal": 123,
+   "proteinG": 2.7,
+   "carbsG": 26,
+   "fatG": 1,
+   "fiberG": 1.6
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "macarona",
+  "name": {
+   "ar": "مكارونة",
+   "en": "Macaroni (cooked)"
+  },
+  "per100g": {
+   "kcal": 158,
+   "proteinG": 5.8,
+   "carbsG": 31,
+   "fatG": 0.9,
+   "fiberG": 1.8
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "peanut_butter",
+  "name": {
+   "ar": "زبادي فول سوداني",
+   "en": "Peanut Butter"
+  },
+  "per100g": {
+   "kcal": 588,
+   "proteinG": 25,
+   "carbsG": 20,
+   "fatG": 50,
+   "fiberG": 6
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "lentils",
+  "name": {
+   "ar": "عدس",
+   "en": "Lentils (cooked)"
+  },
+  "per100g": {
+   "kcal": 116,
+   "proteinG": 9,
+   "carbsG": 20,
+   "fatG": 0.4,
+   "fiberG": 7.9
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "mulia",
+  "name": {
+   "ar": "ملوخية (مطبوخة)",
+   "en": "Mulia (cooked jute greens)"
+  },
+  "per100g": {
+   "kcal": 55,
+   "proteinG": 5.5,
+   "carbsG": 6,
+   "fatG": 1,
+   "fiberG": 2.5
+  },
+  "budgetTier": 1,
+  "season": "summer",
+  "source": "local_estimate"
+ },
+ {
+  "id": "beans_white",
+  "name": {
+   "ar": "فاصوليا بيضا",
+   "en": "White Beans (cooked)"
+  },
+  "per100g": {
+   "kcal": 139,
+   "proteinG": 9.7,
+   "carbsG": 25,
+   "fatG": 0.5,
+   "fiberG": 6.4
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "fava_cooked",
+  "name": {
+   "ar": "فول مدمس (طازج)",
+   "en": "Fava Beans (cooked)"
+  },
+  "per100g": {
+   "kcal": 110,
+   "proteinG": 7.6,
+   "carbsG": 19,
+   "fatG": 0.5,
+   "fiberG": 4.6
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "mish",
+  "name": {
+   "ar": "مش (جبن مخمّر)",
+   "en": "Mish ( fermented Egyptian cheese)"
+  },
+  "per100g": {
+   "kcal": 210,
+   "proteinG": 14,
+   "carbsG": 6,
+   "fatG": 14,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "local_estimate"
+ },
+ {
+  "id": "domiati",
+  "name": {
+   "ar": "جبن رومي/دمياتي",
+   "en": "Domiati Cheese"
+  },
+  "per100g": {
+   "kcal": 265,
+   "proteinG": 17,
+   "carbsG": 1,
+   "fatG": 21,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "local_estimate"
+ },
+ {
+  "id": "cottage_cheese",
+  "name": {
+   "ar": "جبن قريش",
+   "en": "Cottage Cheese (qareesh)"
+  },
+  "per100g": {
+   "kcal": 98,
+   "proteinG": 11,
+   "carbsG": 3.4,
+   "fatG": 4.3,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "white_cheese_gizeyla",
+  "name": {
+   "ar": "جبن أبيض (استراكانو/جيزيلا)",
+   "en": "White Brined Cheese"
+  },
+  "per100g": {
+   "kcal": 264,
+   "proteinG": 18,
+   "carbsG": 2,
+   "fatG": 20,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "beef_mince",
+  "name": {
+   "ar": "لحم مفروم (بلدي)",
+   "en": "Beef Mince"
+  },
+  "per100g": {
+   "kcal": 176,
+   "proteinG": 24,
+   "carbsG": 0,
+   "fatG": 8,
+   "fiberG": 0
+  },
+  "budgetTier": 3,
+  "source": "usda"
+ },
+ {
+  "id": "liver_chicken",
+  "name": {
+   "ar": "كبدة فراخ",
+   "en": "Chicken Liver"
+  },
+  "per100g": {
+   "kcal": 167,
+   "proteinG": 24,
+   "carbsG": 1,
+   "fatG": 7,
+   "fiberG": 0
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "tilapia",
+  "name": {
+   "ar": "بلطي",
+   "en": "Tilapia"
+  },
+  "per100g": {
+   "kcal": 96,
+   "proteinG": 20,
+   "carbsG": 0,
+   "fatG": 1.7,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "mullet_feseekh",
+  "name": {
+   "ar": "بوري/فسيخ",
+   "en": "Mullet (feseekh/salted)"
+  },
+  "per100g": {
+   "kcal": 140,
+   "proteinG": 22,
+   "carbsG": 0,
+   "fatG": 5,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "season": "spring",
+  "source": "local_estimate"
+ },
+ {
+  "id": "oats",
+  "name": {
+   "ar": "شوفان",
+   "en": "Oats (dry)"
+  },
+  "per100g": {
+   "kcal": 379,
+   "proteinG": 13,
+   "carbsG": 67,
+   "fatG": 6.5,
+   "fiberG": 10
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "chickpeas",
+  "name": {
+   "ar": "حمص مطبوخ",
+   "en": "Chickpeas (cooked)"
+  },
+  "per100g": {
+   "kcal": 164,
+   "proteinG": 8.9,
+   "carbsG": 27,
+   "fatG": 2.6,
+   "fiberG": 7.6
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "hummus_tahini",
+  "name": {
+   "ar": "حمص بالطحينة",
+   "en": "Hummus"
+  },
+  "per100g": {
+   "kcal": 239,
+   "proteinG": 7.6,
+   "carbsG": 19,
+   "fatG": 15,
+   "fiberG": 3.5
+  },
+  "budgetTier": 2,
+  "source": "local_estimate"
+ },
+ {
+  "id": "olive_oil",
+  "name": {
+   "ar": "زيت زيتون",
+   "en": "Olive Oil"
+  },
+  "per100g": {
+   "kcal": 884,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "ghee",
+  "name": {
+   "ar": "سمن بلدي",
+   "en": "Ghee (clarified butter)"
+  },
+  "per100g": {
+   "kcal": 900,
+   "proteinG": 0,
+   "carbsG": 0,
+   "fatG": 100,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "bananas",
+  "name": {
+   "ar": "موز",
+   "en": "Bananas"
+  },
+  "per100g": {
+   "kcal": 89,
+   "proteinG": 1.1,
+   "carbsG": 23,
+   "fatG": 0.3,
+   "fiberG": 2.6
+  },
+  "budgetTier": 1,
+  "season": "year-round",
+  "source": "usda"
+ },
+ {
+  "id": "grapes",
+  "name": {
+   "ar": "عنب",
+   "en": "Grapes"
+  },
+  "per100g": {
+   "kcal": 69,
+   "proteinG": 0.7,
+   "carbsG": 18,
+   "fatG": 0.2,
+   "fiberG": 0.9
+  },
+  "budgetTier": 2,
+  "season": "aug-sep",
+  "source": "usda"
+ },
+ {
+  "id": "mango",
+  "name": {
+   "ar": "مانجو",
+   "en": "Mango"
+  },
+  "per100g": {
+   "kcal": 60,
+   "proteinG": 0.8,
+   "carbsG": 15,
+   "fatG": 0.4,
+   "fiberG": 1.6
+  },
+  "budgetTier": 2,
+  "season": "jun-aug",
+  "source": "usda"
+ },
+ {
+  "id": "guava",
+  "name": {
+   "ar": "جوافة",
+   "en": "Guava"
+  },
+  "per100g": {
+   "kcal": 68,
+   "proteinG": 2.6,
+   "carbsG": 14,
+   "fatG": 1,
+   "fiberG": 5.4
+  },
+  "budgetTier": 2,
+  "season": "aug-nov",
+  "source": "usda"
+ },
+ {
+  "id": "orange",
+  "name": {
+   "ar": "برتقال",
+   "en": "Oranges"
+  },
+  "per100g": {
+   "kcal": 47,
+   "proteinG": 0.9,
+   "carbsG": 12,
+   "fatG": 0.1,
+   "fiberG": 2.4
+  },
+  "budgetTier": 1,
+  "season": "winter",
+  "source": "usda"
+ },
+ {
+  "id": "apples",
+  "name": {
+   "ar": "تفاح",
+   "en": "Apples"
+  },
+  "per100g": {
+   "kcal": 52,
+   "proteinG": 0.3,
+   "carbsG": 14,
+   "fatG": 0.2,
+   "fiberG": 2.4
+  },
+  "budgetTier": 1,
+  "season": "year-round",
+  "source": "usda"
+ },
+ {
+  "id": "watermelon",
+  "name": {
+   "ar": "بطيخ",
+   "en": "Watermelon"
+  },
+  "per100g": {
+   "kcal": 30,
+   "proteinG": 0.6,
+   "carbsG": 8,
+   "fatG": 0.2,
+   "fiberG": 0.4
+  },
+  "budgetTier": 1,
+  "season": "summer",
+  "source": "usda"
+ },
+ {
+  "id": "dates",
+  "name": {
+   "ar": "بلح",
+   "en": "Dates"
+  },
+  "per100g": {
+   "kcal": 277,
+   "proteinG": 1.8,
+   "carbsG": 75,
+   "fatG": 0.2,
+   "fiberG": 6.7
+  },
+  "budgetTier": 1,
+  "season": "winter",
+  "source": "usda"
+ },
+ {
+  "id": "feta_egypt",
+  "name": {
+   "ar": "جبن فيتا مصري",
+   "en": "Egyptian Feta-style Cheese"
+  },
+  "per100g": {
+   "kcal": 264,
+   "proteinG": 14,
+   "carbsG": 2,
+   "fatG": 22,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "usda"
+ },
+ {
+  "id": "buffalo_milk",
+  "name": {
+   "ar": "لبن جاموسي",
+   "en": "Buffalo Milk"
+  },
+  "per100g": {
+   "kcal": 97,
+   "proteinG": 3.7,
+   "carbsG": 4.6,
+   "fatG": 7,
+   "fiberG": 0
+  },
+  "budgetTier": 2,
+  "source": "local_estimate"
+ },
+ {
+  "id": "freekeh",
+  "name": {
+   "ar": "فريكة",
+   "en": "Freekeh (cooked)"
+  },
+  "per100g": {
+   "kcal": 111,
+   "proteinG": 5.6,
+   "carbsG": 23,
+   "fatG": 0.4,
+   "fiberG": 6
+  },
+  "budgetTier": 1,
+  "season": "spring",
+  "source": "local_estimate"
+ },
+ {
+  "id": "molokhia_dry",
+  "name": {
+   "ar": "ملوخية ناشفة",
+   "en": "Dried Molokhia"
+  },
+  "per100g": {
+   "kcal": 250,
+   "proteinG": 23,
+   "carbsG": 30,
+   "fatG": 3,
+   "fiberG": 15
+  },
+  "budgetTier": 1,
+  "source": "local_estimate"
+ },
+ {
+  "id": "rice_sticks",
+  "name": {
+   "ar": "شعيرية",
+   "en": "Vermicelli (dry)"
+  },
+  "per100g": {
+   "kcal": 371,
+   "proteinG": 10,
+   "carbsG": 77,
+   "fatG": 1.5,
+   "fiberG": 3.2
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "corn",
+  "name": {
+   "ar": "ذرة بلدي",
+   "en": "Egyptian Corn (roasted/boiled)"
+  },
+  "per100g": {
+   "kcal": 96,
+   "proteinG": 3.4,
+   "carbsG": 21,
+   "fatG": 1.5,
+   "fiberG": 2.9
+  },
+  "budgetTier": 1,
+  "season": "summer",
+  "source": "local_estimate"
+ },
+ {
+  "id": "yam_sweet",
+  "name": {
+   "ar": "بطاطا حلوة",
+   "en": "Sweet Potato"
+  },
+  "per100g": {
+   "kcal": 90,
+   "proteinG": 2,
+   "carbsG": 21,
+   "fatG": 0.2,
+   "fiberG": 3.3
+  },
+  "budgetTier": 1,
+  "season": "winter",
+  "source": "usda"
+ },
+ {
+  "id": "potato",
+  "name": {
+   "ar": "بطاطس",
+   "en": "Potato (boiled)"
+  },
+  "per100g": {
+   "kcal": 87,
+   "proteinG": 1.9,
+   "carbsG": 20,
+   "fatG": 0.1,
+   "fiberG": 1.8
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "wheat_full",
+  "name": {
+   "ar": "برغل",
+   "en": "Bulgur (cooked)"
+  },
+  "per100g": {
+   "kcal": 83,
+   "proteinG": 3.1,
+   "carbsG": 19,
+   "fatG": 0.2,
+   "fiberG": 4.5
+  },
+  "budgetTier": 1,
+  "source": "usda"
+ },
+ {
+  "id": "salmon_canned",
+  "name": {
+   "ar": "سلمون معلب",
+   "en": "Canned Salmon"
+  },
+  "per100g": {
+   "kcal": 180,
+   "proteinG": 21,
+   "carbsG": 0,
+   "fatG": 10,
+   "fiberG": 0
+  },
+  "budgetTier": 3,
+  "source": "usda"
+ },
+ {
+  "id": "whey_local",
+  "name": {
+   "ar": "واي مستورد (محلي التغليف)",
+   "en": "Whey Protein (locally packaged)"
+  },
+  "per100g": {
+   "kcal": 380,
+   "proteinG": 75,
+   "carbsG": 8,
+   "fatG": 5,
+   "fiberG": 1
+  },
+  "budgetTier": 3,
+  "source": "usda"
+ }
+]
